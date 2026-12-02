@@ -358,54 +358,17 @@
                 </el-select>
 
                 <el-select
-                  v-else-if="onOffKeys.includes(key)"
+                  v-else-if="atEnumOptions(key).length"
                   v-model="atValues[key]"
                   class="at-value"
                   popper-class="platform-theme-select-dropdown"
                 >
                   <el-option
-                    v-for="item in ['ON', 'OFF']"
+                    v-for="item in atEnumOptions(key)"
                     :key="item"
                     :label="item"
                     :value="item"
                   />
-                </el-select>
-
-                <el-select
-                  v-else-if="key === 'AT+DCD'"
-                  v-model="atValues[key]"
-                  class="at-value"
-                  popper-class="platform-theme-select-dropdown"
-                >
-                  <el-option
-                    v-for="item in ['SQL_LO', 'SQL_HI', 'VOX', 'MANUAL', 'DISABLE']"
-                    :key="item"
-                    :label="item"
-                    :value="item"
-                  />
-                </el-select>
-
-                <el-select
-                  v-else-if="key === 'AT+PTT_EN'"
-                  v-model="atValues[key]"
-                  class="at-value"
-                  popper-class="platform-theme-select-dropdown"
-                >
-                  <el-option
-                    v-for="item in ['ENABLE', 'DISABLE']"
-                    :key="item"
-                    :label="item"
-                    :value="item"
-                  />
-                </el-select>
-
-                <el-select
-                  v-else-if="hlKeys.includes(key)"
-                  v-model="atValues[key]"
-                  class="at-value"
-                  popper-class="platform-theme-select-dropdown"
-                >
-                  <el-option v-for="item in ['H', 'L']" :key="item" :label="item" :value="item" />
                 </el-select>
 
                 <el-input v-else v-model="atValues[key]" class="at-value" />
@@ -454,6 +417,7 @@
 import { ElMessage } from 'element-plus'
 import { fetchPlatformList } from '@/api/platform'
 import { ATREADMEOptions } from '@/utils/system'
+import { AT_ENUM_OPTIONS, AT_ON_OFF_KEYS } from '@/utils/at-firmware'
 import { BAUD_RATE_OPTIONS, SerialATClient, isWebSerialSupported } from '@/utils/serial'
 import {
   RADIO_MODELS,
@@ -504,8 +468,6 @@ export default {
         server: '',
       },
       atKeys: [],
-      onOffKeys: ['AT+APRS', 'AT+DHCP', 'AT+DUPLEX', 'AT+LOOP', 'AT+PTT_RES'],
-      hlKeys: ['AT+PW', 'AT+PTT_IO'],
       atValues: {},
       advancedActive: [],
       executingKey: '',
@@ -551,6 +513,10 @@ export default {
     }
   },
   methods: {
+    atEnumOptions(key) {
+      if (AT_ON_OFF_KEYS.includes(key)) return ['ON', 'OFF']
+      return AT_ENUM_OPTIONS[key] || []
+    },
     fetchServers() {
       if (this.platformOptions.length) return
       fetchPlatformList({})

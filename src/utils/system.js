@@ -196,3 +196,7 @@ export const ATREADMEOptions = {
   'AT+REPEAT': '重复',
   'AT+PLAY_ID': '播放ID',
 }
+
+import { AT_FIRMWARE_README_OPTIONS } from '@/utils/at-firmware'
+
+Object.assign(ATREADMEOptions, AT_FIRMWARE_README_OPTIONS)

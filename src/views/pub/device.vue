@@ -1113,53 +1113,16 @@
 
           <el-select
             popper-class="platform-theme-select-dropdown"
-            v-else-if="['AT+APRS', 'AT+DHCP', 'AT+DUPLEX', 'AT+LOOP', 'AT+PTT_RES'].includes(k)"
+            v-else-if="atEnumOptions(k).length"
             v-model="tempat.atmap[k]"
             default-first-option
           >
             <el-option
-              v-for="(item, idx) in ['ON', 'OFF']"
+              v-for="(item, idx) in atEnumOptions(k)"
               :key="idx"
               :label="item"
               :value="item"
             />
-          </el-select>
-
-          <el-select
-            v-else-if="k === 'AT+DCD'"
-            popper-class="platform-theme-select-dropdown"
-            v-model="tempat.atmap[k]"
-            default-first-option
-          >
-            <el-option
-              v-for="(item, idx) in ['SQL_LO', 'VOX', 'MANUAL', 'DISABLE']"
-              :key="idx"
-              :label="item"
-              :value="item"
-            />
-          </el-select>
-
-          <el-select
-            v-else-if="k === 'AT+PTT_EN'"
-            popper-class="platform-theme-select-dropdown"
-            v-model="tempat.atmap[k]"
-            default-first-option
-          >
-            <el-option
-              v-for="(item, idx) in ['ENABLE', 'DISABLE']"
-              :key="idx"
-              :label="item"
-              :value="item"
-            />
-          </el-select>
-
-          <el-select
-            v-else-if="['AT+PW', 'AT+PTT_IO'].includes(k)"
-            popper-class="platform-theme-select-dropdown"
-            v-model="tempat.atmap[k]"
-            default-first-option
-          >
-            <el-option v-for="(item, idx) in ['H', 'L']" :key="idx" :label="item" :value="item" />
           </el-select>
 
           <el-input v-else v-model="tempat.atmap[k]" style="width: 215px" />
@@ -1221,6 +1184,7 @@ import {
   DevRFtypeOptions,
   ATREADMEOptions,
 } from '@/utils/system'
+import { AT_ENUM_OPTIONS, AT_ON_OFF_KEYS } from '@/utils/at-firmware'
 
 import { fetchRelayList } from '@/api/relay'
 
@@ -1384,6 +1348,11 @@ export default {
     changeDevice2w,
     fetchRelayList,
     changeDeviceAT,
+
+    atEnumOptions(key) {
+      if (AT_ON_OFF_KEYS.includes(key)) return ['ON', 'OFF']
+      return AT_ENUM_OPTIONS[key] || []
+    },
 
     getList() {
       this.listLoading = true
