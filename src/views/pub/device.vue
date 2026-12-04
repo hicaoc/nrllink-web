@@ -102,18 +102,17 @@
         </el-table-column>
 
         <el-table-column
-          prop="dmrid"
-          :label="$t('device.dmrid')"
-          width="100px"
+          :label="$t('device.currentGroup')"
+          prop="group_id"
+          width="180px"
           align="center"
           :sortable="true"
         >
           <template #default="scope">
-            <div class="tag-wrap">
-              <el-tag :type="scope.row.is_online ? 'primary' : 'info'"
-                >{{ scope.row.dmrid }}
-              </el-tag>
-            </div>
+            <span v-if="scope.row.group_id > 0 && scope.row.group_id < 999">
+              {{ $t('device.personalRoom') }}{{ scope.row.group_id }}</span
+            >
+            <span v-else>{{ ValueFilter(scope.row.group_id, groupsOptions) }}</span>
           </template>
         </el-table-column>
 
@@ -188,17 +187,18 @@
         </el-table-column>
 
         <el-table-column
-          :label="$t('device.currentGroup')"
-          prop="group_id"
-          width="180px"
+          prop="dmrid"
+          :label="$t('device.dmrid')"
+          width="100px"
           align="center"
           :sortable="true"
         >
           <template #default="scope">
-            <span v-if="scope.row.group_id > 0 && scope.row.group_id < 999">
-              {{ $t('device.personalRoom') }}{{ scope.row.group_id }}</span
-            >
-            <span v-else>{{ ValueFilter(scope.row.group_id, groupsOptions) }}</span>
+            <div class="tag-wrap">
+              <el-tag :type="scope.row.is_online ? 'primary' : 'info'"
+                >{{ scope.row.dmrid }}
+              </el-tag>
+            </div>
           </template>
         </el-table-column>
 
