@@ -98,9 +98,9 @@ export default {
   min-height: 100%;
   background: radial-gradient(
     980px 460px at 18% -14%,
-    var(--platform-accent-2) 0%,
-    var(--platform-surface) 56%,
-    var(--platform-surface-soft) 100%
+    var(--platform-accent-16) 0%,
+    var(--platform-deep-98) 58%,
+    var(--platform-deep-90) 100%
   );
   position: relative;
   overflow: hidden;
@@ -113,13 +113,8 @@ export default {
   inset: -40% auto auto -20%;
   width: 640px;
   height: 640px;
-  background: radial-gradient(
-    circle,
-    var(--platform-accent) 0%,
-    var(--platform-accent) 0%,
-    transparent 70%
-  );
-  filter: blur(3px);
+  background: radial-gradient(circle, var(--platform-accent-18) 0%, transparent 70%);
+  filter: blur(48px);
   pointer-events: none;
 }
 
@@ -130,13 +125,8 @@ export default {
   bottom: -30%;
   width: 720px;
   height: 720px;
-  background: radial-gradient(
-    circle,
-    var(--platform-accent-2) 0%,
-    var(--platform-accent-2) 0%,
-    transparent 70%
-  );
-  filter: blur(5px);
+  background: radial-gradient(circle, var(--platform-accent-16) 0%, transparent 70%);
+  filter: blur(56px);
   pointer-events: none;
 }
 

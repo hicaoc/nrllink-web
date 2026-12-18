@@ -208,6 +208,7 @@ export default {
       if (this.audioContext) {
         this.audioContext.close()
         this.audioContext = null
+        this.audioGainNode = null
       }
       if (this.audioWorker) {
         this.audioWorker.terminate()
@@ -430,6 +431,10 @@ export default {
         }
       }
 
+      if (!this.websock || this.websock.readyState !== WebSocket.OPEN) {
+        return
+      }
+
       this.websock.send(
         JSON.stringify({
           action: subscribed ? 'unsubscribe' : 'subscribe',
@@ -562,17 +567,17 @@ export default {
 
 .monitor-room-button.active {
   border-color: var(--platform-accent);
-  background: linear-gradient(140deg, rgba(6, 214, 160, 0.2) 0%, rgba(17, 138, 178, 0.2) 100%);
+  background: linear-gradient(140deg, var(--platform-accent-20) 0%, var(--platform-accent-14) 100%);
   box-shadow:
-    0 0 0 1px var(--platform-accent) inset,
-    0 12px 32px var(--platform-accent);
+    0 0 0 1px var(--platform-accent-34) inset,
+    0 12px 28px var(--platform-accent-18);
 }
 
 .monitor-room-button.speaking {
   border-color: var(--platform-accent-2);
   box-shadow:
     0 0 0 1px var(--platform-accent-2) inset,
-    0 0 20px var(--platform-accent-2);
+    0 0 18px var(--platform-accent-22);
   animation: speakingPulse 0.8s ease-in-out infinite;
   animation-delay: var(--speaking-pulse-delay);
 }

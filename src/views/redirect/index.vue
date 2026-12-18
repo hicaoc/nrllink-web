@@ -2,11 +2,12 @@
 export default {
   beforeCreate() {
     const { params, query } = this.$route
-    const { path } = params
-    this.$router.replace({ path: '/' + path, query })
+    const raw = params.pathMatch ?? params.path ?? ''
+    const targetPath = Array.isArray(raw) ? raw.join('/') : String(raw)
+    this.$router.replace({ path: '/' + targetPath.replace(/^\/+/, ''), query })
   },
-  render: function (h) {
-    return h() // avoid warning message
+  render() {
+    return null
   },
 }
 </script>

@@ -6,8 +6,8 @@
   transition: opacity 0.28s;
 }
 
-.fade-enter,
-.fade-leave-active {
+.fade-enter-from,
+.fade-leave-to {
   opacity: 0;
 }
 
@@ -19,7 +19,7 @@
     transform 0.24s ease;
 }
 
-.fade-transform-enter {
+.fade-transform-enter-from {
   opacity: 0;
   transform: translateX(-16px);
 }
@@ -35,8 +35,8 @@
   transition: all 0.5s;
 }
 
-.breadcrumb-enter,
-.breadcrumb-leave-active {
+.breadcrumb-enter-from,
+.breadcrumb-leave-to {
   opacity: 0;
   transform: translateX(20px);
 }

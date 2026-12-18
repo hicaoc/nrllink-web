@@ -2,31 +2,56 @@
   <div class="support-links-component">
     <ul>
       <li class="special-server">
-        <a :href="'https://www.nrlptt.com/'" target="_blank" class="server-link special-link">
+        <a
+          :href="'https://www.nrlptt.com/'"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="server-link special-link"
+        >
           <div class="special-text">NRL技术交流官网</div>
         </a>
       </li>
 
       <li class="special-server">
-        <a :href="'https://ota.nrlptt.com/'" target="_blank" class="server-link special-link">
+        <a
+          :href="'https://ota.nrlptt.com/'"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="server-link special-link"
+        >
           <div class="special-text">NRL OTA固件升级管理站</div>
         </a>
       </li>
 
       <li class="special-server">
-        <a :href="'https://dmr.nrlptt.com/'" target="_blank" class="server-link special-link">
+        <a
+          :href="'https://dmr.nrlptt.com/'"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="server-link special-link"
+        >
           <div class="special-text">NRL DMR数字模式通联</div>
         </a>
       </li>
 
       <li class="special-server">
-        <a :href="'https://bh4tdv.taobao.com/'" target="_blank" class="server-link special-link">
+        <a
+          :href="'https://bh4tdv.taobao.com/'"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="server-link special-link"
+        >
           <div class="special-text">支持NRL协议的设备 BH4TDV作坊</div>
         </a>
       </li>
 
       <li class="special-server">
-        <a :href="'https://73ham.com/'" target="_blank" class="server-link special-link">
+        <a
+          :href="'https://73ham.com/'"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="server-link special-link"
+        >
           <div class="special-text">NRL安卓 73HAM APP BA4QGT</div>
         </a>
       </li>
@@ -35,6 +60,7 @@
         <a
           :href="'https://apps.apple.com/cn/app/nrl%E4%BA%92%E8%81%94/id6758810758'"
           target="_blank"
+          rel="noopener noreferrer"
           class="server-link special-link"
         >
           <div class="special-text">NRL互联 苹果iOS APP BG4QG</div>
@@ -45,6 +71,7 @@
         <a
           :href="'https://apps.apple.com/cn/app/nrl工具集/id6756867499'"
           target="_blank"
+          rel="noopener noreferrer"
           class="server-link special-link"
         >
           <div class="special-text">NRL工具集 苹果iOS APP BD1BHO</div>
@@ -55,6 +82,7 @@
         <a
           :href="'https://github.com/hicaoc/nrl-pulse/releases'"
           target="_blank"
+          rel="noopener noreferrer"
           class="server-link special-link"
         >
           <div class="special-text">NRL桌面版(MacOS,Windows,Linux)</div>
@@ -65,6 +93,7 @@
         <a
           :href="'https://github.com/hicaoc/nrlnanny'"
           target="_blank"
+          rel="noopener noreferrer"
           class="server-link special-link"
         >
           <div class="special-text">NRL保姆(录音，信标播放)</div>
@@ -87,6 +116,7 @@
         <a
           :href="'https://qnyunk-wiki.feishu.cn/wiki/WpB0wgTdEipD5nk2j1ucn1eanAe'"
           target="_blank"
+          rel="noopener noreferrer"
           class="server-link special-link"
         >
           <div class="special-text">BG4SF 开拓者固件(适配盒子伴侣)</div>
@@ -97,6 +127,7 @@
         <a
           :href="'https://qm.qq.com/q/wu5lgyM5hK'"
           target="_blank"
+          rel="noopener noreferrer"
           class="server-link special-link"
         >
           <div class="special-text">NRL技术交流QQ群：1039950103</div>

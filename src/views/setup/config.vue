@@ -1,5 +1,5 @@
 <template>
-  <div v-loading="loading" class="app-container setup-config-page">
+  <div v-loading="loading" class="app-container platform-theme-page setup-config-page">
     <el-alert
       :title="$t('config.restartTip')"
       type="warning"
@@ -8,7 +8,7 @@
       class="config-alert"
     />
 
-    <div class="filter-container">
+    <div class="filter-container platform-theme-toolbar">
       <el-button v-waves class="filter-item" type="primary" :loading="saving" @click="handleSave">
         {{ $t('config.save') }}
       </el-button>
@@ -412,7 +412,7 @@
 <script>
 import { getConfig, updateConfig } from '@/api/config'
 import waves from '@/directive/waves'
-import { ElMessageBox } from 'element-plus'
+import { ElMessage, ElMessageBox } from 'element-plus'
 
 export default {
   name: 'SetupConfigPage',
@@ -486,7 +486,7 @@ export default {
           this.loaded = true
         })
         .catch(() => {
-          this.$message({
+          ElMessage({
             type: 'error',
             message: this.$t('config.loadFailed'),
           })
@@ -499,11 +499,12 @@ export default {
       this.saving = true
       updateConfig(this.conf)
         .then((response) => {
-          this.$message({
+          ElMessage({
             type: 'success',
             message: response.message || this.$t('config.saveSuccess'),
           })
         })
+        .catch(() => {})
         .finally(() => {
           this.saving = false
         })
@@ -527,7 +528,7 @@ export default {
           this.conf.platforms.splice(index, 1)
         })
         .catch(() => {
-          this.$message({
+          ElMessage({
             type: 'info',
             message: this.$t('config.canceled'),
           })

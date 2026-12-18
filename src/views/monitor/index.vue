@@ -88,7 +88,7 @@
 
         <el-dropdown
           trigger="click"
-          popper-class="platform-theme-login-dropdown"
+          popper-class="platform-theme-dropdown"
           class="wall-theme-dropdown"
         >
           <button type="button" class="hud-btn" :title="$t('navbar.theme')">
@@ -124,7 +124,13 @@
           }}</span>
         </button>
 
-        <button type="button" class="hud-btn hud-btn--back" @click="goHome">
+        <button
+          type="button"
+          class="hud-btn hud-btn--back"
+          :title="$t('monitor.backHome')"
+          :aria-label="$t('monitor.backHome')"
+          @click="goHome"
+        >
           <el-icon><Back /></el-icon>
           <span class="hide-sm">{{ $t('monitor.backHome') }}</span>
         </button>
@@ -156,6 +162,8 @@
         <div class="view-filter-tabs" role="tablist">
           <button
             type="button"
+            role="tab"
+            :aria-selected="viewFilter === 'all'"
             class="filter-tab"
             :class="{ active: viewFilter === 'all' }"
             @click="viewFilter = 'all'"
@@ -165,6 +173,8 @@
           </button>
           <button
             type="button"
+            role="tab"
+            :aria-selected="viewFilter === 'speaking'"
             class="filter-tab"
             :class="{ active: viewFilter === 'speaking' }"
             @click="viewFilter = 'speaking'"
@@ -174,6 +184,8 @@
           </button>
           <button
             type="button"
+            role="tab"
+            :aria-selected="viewFilter === 'subscribed'"
             class="filter-tab"
             :class="{ active: viewFilter === 'subscribed' }"
             @click="viewFilter = 'subscribed'"
@@ -418,7 +430,7 @@
     <el-drawer
       v-model="pickerVisible"
       :title="$t('monitor.groupPickerTitle')"
-      size="420px"
+      size="min(420px, 100vw)"
       append-to-body
       class="monitor-picker-drawer"
     >
@@ -431,7 +443,13 @@
             class="picker-search-input"
             :placeholder="$t('monitor.searchPlaceholder')"
           />
-          <button v-if="pickerSearch" type="button" class="search-clear" @click="pickerSearch = ''">
+          <button
+            v-if="pickerSearch"
+            type="button"
+            class="search-clear"
+            :aria-label="$t('monitor.clearSearch')"
+            @click="pickerSearch = ''"
+          >
             <el-icon><Close /></el-icon>
           </button>
         </div>

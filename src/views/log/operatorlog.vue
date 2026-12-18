@@ -27,7 +27,7 @@
 
       <el-date-picker
         v-model="listQuery.daterange"
-        value-format="yyyy-MM-dd"
+        value-format="YYYY-MM-DD"
         type="daterange"
         placeholder="日期范围"
         class="filter-item daterange-input"
@@ -335,13 +335,9 @@ export default {
 }
 
 .log-id-tag {
-  color: #bdf4ff !important;
-  border-color: rgba(104, 176, 255, 0.26) !important;
-  background: linear-gradient(
-    135deg,
-    rgba(19, 49, 84, 0.72) 0%,
-    rgba(13, 34, 60, 0.88) 100%
-  ) !important;
+  color: var(--platform-id-text, var(--platform-accent)) !important;
+  border-color: var(--platform-id-border, var(--platform-border-strong)) !important;
+  background: var(--platform-id-bg, var(--platform-surface-80)) !important;
 }
 
 @media (max-width: 768px) {

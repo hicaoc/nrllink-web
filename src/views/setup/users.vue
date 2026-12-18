@@ -402,7 +402,12 @@
         </el-form-item>
 
         <el-form-item :label="$t('employee.password')" prop="password">
-          <el-input v-model="temp.password" />
+          <el-input
+            v-model="temp.password"
+            type="password"
+            show-password
+            autocomplete="new-password"
+          />
         </el-form-item>
 
         <el-form-item prop="status">
@@ -681,15 +686,18 @@ export default {
         type: 'warning',
       })
         .then(() => {
-          deleteEmployee(row).then((response) => {
-            const message = response?.data?.message || '操作完成'
-            ElMessage.success(message)
-            this.listLoading = false
-          })
-          const index = this.list.indexOf(row)
-          this.list.splice(index, 1)
-
-          ElMessage.success('删除成功!')
+          deleteEmployee(row)
+            .then((response) => {
+              const index = this.list.indexOf(row)
+              if (index !== -1) {
+                this.list.splice(index, 1)
+              }
+              ElMessage.success(response?.data?.message || '删除成功!')
+            })
+            .catch(() => {})
+            .finally(() => {
+              this.listLoading = false
+            })
         })
         .catch(() => {
           ElMessage.info('已取消删除')
@@ -1010,6 +1018,7 @@ export default {
   border: 1px solid var(--platform-border-light);
 }
 .users-card__row--stack {
+  display: flex;
   align-items: flex-start;
   flex-direction: column;
 }

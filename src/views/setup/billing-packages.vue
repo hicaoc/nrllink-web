@@ -152,11 +152,13 @@ export default {
     handleDelete(row) {
       ElMessageBox.confirm(`确认停用套餐：${row.name}？`, '提示', {
         type: 'warning',
-      }).then(async () => {
-        await deleteBillingPackage(row)
-        ElMessage.success('已停用')
-        this.getList()
       })
+        .then(async () => {
+          await deleteBillingPackage(row)
+          ElMessage.success('已停用')
+          this.getList()
+        })
+        .catch(() => {})
     },
   },
 }

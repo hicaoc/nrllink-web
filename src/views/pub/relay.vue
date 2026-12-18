@@ -277,7 +277,7 @@
           <el-input v-model="temp.down_freq" />
         </el-form-item>
 
-        <el-form-item label="接收哑音:" prop="recive_cxcss">
+        <el-form-item label="接收哑音:" prop="recive_ctss">
           <el-select
             v-model="temp.recive_ctss"
             style="width: 150px"
@@ -292,7 +292,7 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item label="发射哑音:" prop="send_cxcss">
+        <el-form-item label="发射哑音:" prop="send_ctss">
           <el-select
             v-model="temp.send_ctss"
             style="width: 150px"
@@ -307,7 +307,7 @@
           </el-select>
         </el-form-item>
 
-        <el-form-item :label="$t('group.note')" prop="name">
+        <el-form-item :label="$t('group.note')" prop="note">
           <el-input v-model="temp.note" />
         </el-form-item>
       </el-form>
@@ -520,15 +520,18 @@ export default {
         type: 'warning',
       })
         .then(() => {
-          deleteRelay(row).then((response) => {
-            const message = response?.data?.message || '操作完成'
-            ElMessage.success(message)
-            this.listLoading = false
-          })
-          const index = this.list.indexOf(row)
-          this.list.splice(index, 1)
-
-          ElMessage.success('删除成功!')
+          deleteRelay(row)
+            .then((response) => {
+              const index = this.list.indexOf(row)
+              if (index !== -1) {
+                this.list.splice(index, 1)
+              }
+              ElMessage.success(response?.data?.message || '删除成功!')
+            })
+            .catch(() => {})
+            .finally(() => {
+              this.listLoading = false
+            })
         })
         .catch(() => {
           ElMessage.info('已取消删除')

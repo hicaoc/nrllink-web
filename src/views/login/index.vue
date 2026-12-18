@@ -316,13 +316,12 @@
             />
           </el-form-item>
 
-          <el-tooltip v-model="capsTooltip" content="Caps lock is On" placement="right" manual>
+          <el-tooltip :visible="capsTooltip" content="Caps lock is On" placement="right">
             <el-form-item prop="password">
               <span class="svg-container">
                 <svg-icon icon-class="password" />
               </span>
               <el-input
-                :key="passwordType"
                 ref="password"
                 v-model="loginForm.password"
                 :type="passwordType"
@@ -334,9 +333,14 @@
                 @blur="capsTooltip = false"
                 @keyup.enter="handleLogin"
               />
-              <span class="show-pwd" @click="showPwd">
+              <button
+                type="button"
+                class="show-pwd"
+                :aria-label="passwordType === 'password' ? 'Show password' : 'Hide password'"
+                @click="showPwd"
+              >
                 <svg-icon :icon-class="passwordType === 'password' ? 'eye' : 'eye-open'" />
-              </span>
+              </button>
             </el-form-item>
           </el-tooltip>
 
@@ -367,7 +371,7 @@
           <span>{{ $t('login.registerDesc') }}</span>
         </div>
         <div class="register-panel">
-          <register-view embedded />
+          <register-view embedded @registered="registerDialogVisible = false" />
         </div>
       </div>
     </el-dialog>
@@ -376,7 +380,14 @@
     <transition name="fade">
       <div v-if="isImageVisible" class="overlay" @click.self="toggleImage(false)">
         <div class="image-container">
-          <button class="close-btn" @click.prevent="toggleImage(false)">×</button>
+          <button
+            type="button"
+            class="close-btn"
+            aria-label="Close"
+            @click.prevent="toggleImage(false)"
+          >
+            ×
+          </button>
           <img :src="nrlmpImg" alt="NRL微信小程序" class="floating-image" />
         </div>
       </div>
@@ -385,7 +396,9 @@
     <!-- Footer -->
     <div v-if="icp !== ''" class="bottom_footer">
       <div class="footer-content">
-        <a href="https://beian.miit.gov.cn" target="_blank">工信部ICP备案号：{{ icp }}</a>
+        <a href="https://beian.miit.gov.cn" target="_blank" rel="noopener noreferrer"
+          >工信部ICP备案号：{{ icp }}</a
+        >
         <span class="separator">|</span>
         <span>技术支持：BH4TDV BG6FCS BA4RN BA1GM BH4TIH BD4VKI BA4QAO</span>
         <span class="copyright">Copyright © 2017-2022 BH4RPN 版权所有</span>
@@ -399,7 +412,7 @@ import { getplatforminfo, fetchPlatformList } from '@/api/platform'
 import { getOidcConfig } from '@/api/user'
 import { isMiniProgramEnv, reLaunchToMiniProgram } from '@/utils/miniprogram'
 import { setI18nLanguage } from '@/lang'
-import { validUsername } from '@/utils/validate'
+import { validUsername, sanitizeRedirect } from '@/utils/validate'
 import { mapState } from 'pinia'
 import { useAppStore } from '@/store/modules/app'
 import { useUserStore } from '@/store/modules/user'
@@ -566,7 +579,7 @@ export default {
   watch: {
     $route: {
       handler: function (route) {
-        this.redirect = route.query && route.query.redirect
+        this.redirect = sanitizeRedirect(route.query && route.query.redirect, '/')
       },
       immediate: true,
     },
@@ -1023,7 +1036,7 @@ export default {
             .login(this.loginForm)
             .then(() => {
               this.loginDialogVisible = false
-              this.$router.push({ path: this.redirect || '/' })
+              this.$router.push({ path: sanitizeRedirect(this.redirect, '/') })
               this.loading = false
             })
             .catch(() => {
@@ -1040,8 +1053,6 @@ export default {
 </script>
 
 <style lang="scss">
-@import url('@/styles/platform-theme.scss');
-
 .login-container {
   .el-input {
     display: inline-block;
@@ -1488,7 +1499,7 @@ export default {
       var(--platform-accent) 0%,
       var(--platform-accent-2) 100%
     ) !important;
-    color: var(--platform-ink) !important;
+    color: var(--platform-on-accent, #061322) !important;
     transform: translateX(2px);
   }
 
@@ -1505,9 +1516,9 @@ export default {
   width: 100%;
   background: radial-gradient(
     980px 460px at 18% -14%,
-    var(--platform-accent-2) 0%,
-    var(--platform-surface) 56%,
-    var(--platform-surface-soft) 100%
+    var(--platform-accent-16) 0%,
+    var(--platform-deep-98) 58%,
+    var(--platform-deep-90) 100%
   );
   position: relative;
   overflow: hidden;
@@ -1531,13 +1542,8 @@ export default {
     inset: -40% auto auto -20%;
     width: 640px;
     height: 640px;
-    background: radial-gradient(
-      circle,
-      var(--platform-accent) 0%,
-      var(--platform-accent) 0%,
-      transparent 70%
-    );
-    filter: blur(3px);
+    background: radial-gradient(circle, var(--platform-accent-18) 0%, transparent 70%);
+    filter: blur(48px);
     pointer-events: none;
   }
 
@@ -1548,13 +1554,8 @@ export default {
     bottom: -30%;
     width: 720px;
     height: 720px;
-    background: radial-gradient(
-      circle,
-      var(--platform-accent-2) 0%,
-      var(--platform-accent-2) 0%,
-      transparent 70%
-    );
-    filter: blur(5px);
+    background: radial-gradient(circle, var(--platform-accent-16) 0%, transparent 70%);
+    filter: blur(56px);
     pointer-events: none;
   }
 
@@ -1860,6 +1861,7 @@ export default {
   .topbar-button.solid {
     background: linear-gradient(90deg, var(--platform-accent) 0%, var(--platform-accent-2) 100%);
     border: none;
+    color: var(--platform-on-accent, #061322);
     box-shadow: 0 12px 28px var(--platform-accent-22);
   }
 
@@ -2367,7 +2369,7 @@ export default {
 
     p {
       margin: 0;
-      color: rgba(228, 239, 255, 0.72);
+      color: var(--platform-ink-dim);
       font-size: 14px;
       line-height: 1.7;
       text-align: center;
@@ -2388,18 +2390,22 @@ export default {
 
   .svg-container {
     padding: 6px 5px 6px 15px;
-    color: rgba(228, 239, 255, 0.56);
+    color: var(--platform-ink-dim);
     vertical-align: middle;
     width: 30px;
     display: inline-block;
   }
 
   .show-pwd {
+    appearance: none;
+    border: none;
+    background: transparent;
+    padding: 0;
     position: absolute;
     right: 10px;
     top: 7px;
     font-size: 16px;
-    color: rgba(228, 239, 255, 0.56);
+    color: var(--platform-ink-dim);
     cursor: pointer;
     user-select: none;
   }
@@ -2415,20 +2421,21 @@ export default {
       height: 48px;
       font-size: 16px;
       border-radius: 14px;
-      background: linear-gradient(90deg, #26efc7 0%, #3f8dff 52%, #6c79ff 100%) !important;
+      background: linear-gradient(
+        90deg,
+        var(--platform-accent) 0%,
+        var(--platform-accent-2) 100%
+      ) !important;
+      color: var(--platform-on-accent, #061322) !important;
       border: none !important;
-      box-shadow:
-        0 14px 34px rgba(63, 141, 255, 0.42),
-        0 0 0 1px rgba(255, 255, 255, 0.14) inset;
+      box-shadow: 0 14px 34px var(--platform-accent-22);
       transition: all 0.3s ease;
       font-weight: 600;
       letter-spacing: 0.6px;
 
       &:hover {
         transform: translateY(-2px);
-        box-shadow:
-          0 18px 44px rgba(38, 239, 199, 0.46),
-          0 0 18px rgba(79, 152, 255, 0.35) !important;
+        box-shadow: 0 18px 44px var(--platform-accent-34) !important;
       }
     }
   }
@@ -2443,25 +2450,21 @@ export default {
     width: 100%;
     height: 48px;
     border-radius: 14px;
-    border: 1px solid rgba(94, 166, 255, 0.62);
-    color: var(--ink);
+    border: 1px solid var(--platform-border-strong);
+    color: var(--platform-ink);
     text-decoration: none;
     font-weight: 600;
     letter-spacing: 0.5px;
-    background: linear-gradient(90deg, rgba(30, 73, 121, 0.86) 0%, rgba(45, 76, 130, 0.84) 100%);
-    box-shadow:
-      0 10px 24px rgba(63, 141, 255, 0.2),
-      0 0 0 1px rgba(255, 255, 255, 0.08) inset;
+    background: var(--platform-surface);
+    box-shadow: 0 10px 24px var(--platform-accent-14);
     transition:
       transform 0.25s ease,
       box-shadow 0.25s ease,
       border-color 0.25s ease;
 
     &:hover {
-      border-color: rgba(54, 240, 203, 0.74);
-      box-shadow:
-        0 14px 32px rgba(63, 141, 255, 0.28),
-        0 0 14px rgba(54, 240, 203, 0.2);
+      border-color: var(--platform-accent);
+      box-shadow: 0 14px 32px var(--platform-accent-22);
       transform: translateY(-1px);
     }
   }
@@ -2470,11 +2473,11 @@ export default {
     width: 100%;
     min-height: min(68vh, 680px);
     border-radius: 20px;
-    background: rgba(9, 20, 39, 0.82);
+    background: var(--platform-surface-soft);
     box-shadow: 0 12px 36px rgba(0, 0, 0, 0.2);
     overflow: hidden;
     padding: 14px 16px;
-    border: 1px solid rgba(105, 182, 255, 0.16);
+    border: 1px solid var(--platform-border);
   }
 
   .register-dialog-inner {
@@ -2491,11 +2494,11 @@ export default {
 
     strong {
       font-size: 20px;
-      color: var(--ink);
+      color: var(--platform-ink);
     }
 
     span {
-      color: rgba(228, 239, 255, 0.7);
+      color: var(--platform-ink-dim);
       font-size: 14px;
       line-height: 1.5;
     }
@@ -2865,8 +2868,8 @@ export default {
     }
 
     .floating-panel {
-      background: linear-gradient(145deg, rgba(10, 23, 41, 0.82) 0%, rgba(12, 29, 50, 0.72) 100%);
-      border: 1px solid rgba(104, 176, 255, 0.12);
+      background: var(--platform-shell);
+      border: 1px solid var(--platform-border);
       box-shadow: 0 16px 34px rgba(0, 0, 0, 0.22);
       overflow: hidden;
       backdrop-filter: blur(10px);
@@ -3203,7 +3206,7 @@ export default {
   .fade-leave-active {
     transition: opacity 0.3s;
   }
-  .fade-enter,
+  .fade-enter-from,
   .fade-leave-to {
     opacity: 0;
   }

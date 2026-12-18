@@ -44,11 +44,6 @@
         Esc返回
       </div>
 
-      <div class="universe-hint">
-        左键拖拽旋转 · 右键拖拽平移 · 滚轮缩放 · WASD移动 · Q/E升降 · 再点别墅进入超空间大厅 ·
-        Esc返回
-      </div>
-
       <login-console
         v-if="!isAuthed"
         :platforms="platforms"
@@ -103,6 +98,8 @@ export default {
       selectedDevice: null,
       selectedVilla: null,
       selectedRoom: null,
+      initRafId: null,
+      loginRedirectTimer: null,
     }
   },
   computed: {
@@ -173,6 +170,14 @@ export default {
   beforeUnmount() {
     this.unwatchers.forEach((unwatch) => unwatch())
     this.unwatchers = []
+    if (this.initRafId !== null) {
+      cancelAnimationFrame(this.initRafId)
+      this.initRafId = null
+    }
+    if (this.loginRedirectTimer !== null) {
+      clearTimeout(this.loginRedirectTimer)
+      this.loginRedirectTimer = null
+    }
     if (this.universe && this.universe.stopAutoRefresh) {
       this.universe.stopAutoRefresh()
     }
@@ -187,7 +192,10 @@ export default {
       const el = this.$refs.canvasHost
       if (!el) {
         if (attempt < 30) {
-          requestAnimationFrame(() => this.initUniverse(attempt + 1))
+          this.initRafId = requestAnimationFrame(() => {
+            this.initRafId = null
+            this.initUniverse(attempt + 1)
+          })
         } else {
           console.error('[universe] canvas host element not found')
         }
@@ -229,6 +237,7 @@ export default {
         } catch {
           return
         }
+        if (!this.app) return
         this.selectedRoom = payload.data
         const map = unwrap(this.universe.devicesByGroup) || {}
         this.app.setDevices(groupId, map[groupId] || [])
@@ -269,7 +278,11 @@ export default {
       if (this.app) {
         this.app.pulseNetwork()
       }
-      setTimeout(() => {
+      if (this.loginRedirectTimer !== null) {
+        clearTimeout(this.loginRedirectTimer)
+      }
+      this.loginRedirectTimer = setTimeout(() => {
+        this.loginRedirectTimer = null
         this.$router.push('/')
       }, 1200)
     },

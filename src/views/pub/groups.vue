@@ -12,7 +12,7 @@
 
     <div class="group-grid">
       <el-card
-        v-for="(g, idx) in list.filter((item) => item.name.includes(name))"
+        v-for="g in list.filter((item) => item.name.includes(name))"
         :key="g.id"
         class="box-card platform-theme-card"
         :body-style="{ padding: '0px' }"
@@ -39,7 +39,7 @@
               <span>我要加入</span>
               <strong>{{ getJoinableDevices(g).length }}</strong>
             </button>
-            <button type="button" class="panel-tab" @click="openJoinedDevicesDialog(g, idx)">
+            <button type="button" class="panel-tab" @click="openJoinedDevicesDialog(g)">
               <span>已加入设备</span>
               <strong>{{ g.online_dev_number }}/{{ g.total_dev_number }}</strong>
             </button>
@@ -234,7 +234,7 @@ export default {
       this.joinDevicesList = this.getJoinableDevices(group)
       this.joinDevicesDialogVisible = true
     },
-    openJoinedDevicesDialog(group, idx) {
+    openJoinedDevicesDialog(group) {
       this.joinedDevicesDialogVisible = true
       this.joinedDevicesDialogTitle = `${group.name} - 已加入设备 ${group.online_dev_number}/${group.total_dev_number}`
       this.currentJoinedGroupId = group.id
@@ -245,14 +245,23 @@ export default {
       }
 
       this.joinedDevicesLoading = true
-      fetchGroupDevicesList({ group_id: group.id })
+      const groupId = group.id
+      fetchGroupDevicesList({ group_id: groupId })
         .then((response) => {
           const devices = response.data.items || []
-          this.list[idx].devlist = devices
-          this.joinedDevicesList = devices
+          const target = this.list.find((item) => item.id === groupId)
+          if (target) {
+            target.devlist = devices
+          }
+          if (this.currentJoinedGroupId === groupId) {
+            this.joinedDevicesList = devices
+          }
         })
+        .catch(() => {})
         .finally(() => {
-          this.joinedDevicesLoading = false
+          if (this.currentJoinedGroupId === groupId) {
+            this.joinedDevicesLoading = false
+          }
         })
     },
     handleModifiStatus(row, status) {
@@ -406,10 +415,9 @@ export default {
     &.type-room {
       background: linear-gradient(
         90deg,
-        var(--platform-accent-2) 0%,
+        var(--platform-accent-18) 0%,
         var(--platform-accent-14) 100%
       );
-      opacity: 0.8;
     }
 
     &.type-link {

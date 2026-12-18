@@ -3,7 +3,12 @@
     <div class="scroll-container">
       <ul>
         <li v-for="server in list" :key="server.id">
-          <a :href="'https://' + server.host" target="_blank" class="server-link">
+          <a
+            :href="'https://' + server.host"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="server-link"
+          >
             <div class="server-item">
               <div class="server-header">
                 <span class="server-name" :title="server.name">{{ server.name }}</span>

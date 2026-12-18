@@ -17,17 +17,28 @@ function checkNeed() {
   return false
 }
 
+function sanitizeErrorUrl(rawUrl) {
+  try {
+    return String(rawUrl || '').replace(
+      /([?&](?:token|oidc_token|code|access_token|id_token)=)[^&#]*/gi,
+      '$1[REDACTED]'
+    )
+  } catch {
+    return ''
+  }
+}
+
 export function setupErrorLog(app) {
   if (!checkNeed()) return
 
   app.config.errorHandler = (err, instance, info) => {
-    nextTick(() => {
+    void nextTick(() => {
       const errorLogStore = useErrorLogStore(pinia)
       errorLogStore.addErrorLog({
         err,
         vm: instance,
         info,
-        url: window.location.href,
+        url: sanitizeErrorUrl(window.location.href),
       })
       console.error(err, info)
     })

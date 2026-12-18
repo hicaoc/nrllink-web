@@ -6,7 +6,7 @@ const WIDTH = 992 // refer to Bootstrap's responsive design
 
 export default {
   watch: {
-    $route(route) {
+    $route() {
       if (this.device === 'mobile' && this.sidebar.opened) {
         const appStore = useAppStore(pinia)
         appStore.closeSideBar({ withoutAnimation: false })

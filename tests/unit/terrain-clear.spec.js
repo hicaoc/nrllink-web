@@ -14,8 +14,8 @@ describe('Terrain.clearVegetationNear', () => {
       terrain.treePairs.forEach(([trunkMesh]) => {
         for (let i = 0; i < trunkMesh.count; i++) {
           trunkMesh.getMatrixAt(i, m)
-          // 只统计可见(未被移除)的树
-          if (Math.abs(m.elements[0]) < 0.001) continue
+          // 只统计可见(未被移除)的树：用 Y 轴缩放 m.elements[5]，避免绕 Y 轴旋转 90° 时 elements[0] 趋近 0
+          if (Math.abs(m.elements[5]) < 0.001) continue
           const x = m.elements[12]
           const z = m.elements[14]
           const dx = x - cx
@@ -43,7 +43,7 @@ describe('Terrain.clearVegetationNear', () => {
       let visible = 0
       for (let i = 0; i < t.count; i++) {
         t.getMatrixAt(i, m)
-        const s = Math.abs(m.elements[0]) > 0.001 ? 1 : 0
+        const s = Math.abs(m.elements[5]) > 0.001 ? 1 : 0
         visible += s
       }
       return sum + visible

@@ -183,15 +183,21 @@ export function html2Text(val) {
  * @returns {Object}
  */
 export function objectMerge(target, source) {
-  if (typeof target !== 'object') {
+  if (!target || typeof target !== 'object') {
     target = {}
   }
   if (Array.isArray(source)) {
     return source.slice()
   }
+  if (!source || typeof source !== 'object') {
+    return target
+  }
   Object.keys(source).forEach((property) => {
+    if (property === '__proto__' || property === 'constructor' || property === 'prototype') {
+      return
+    }
     const sourceProperty = source[property]
-    if (typeof sourceProperty === 'object') {
+    if (sourceProperty && typeof sourceProperty === 'object') {
       target[property] = objectMerge(target[property], sourceProperty)
     } else {
       target[property] = sourceProperty
@@ -257,8 +263,9 @@ export function debounce(func, wait, immediate) {
     }
   }
 
-  return function (...args) {
+  return function (...callArgs) {
     context = this
+    args = callArgs
     timestamp = +new Date()
     const callNow = immediate && !timeout
     // 如果延时不存在，重新设定延时

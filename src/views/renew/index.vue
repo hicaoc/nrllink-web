@@ -14,7 +14,7 @@
     </section>
 
     <el-alert
-      v-if="!enabled"
+      v-if="loaded && !enabled"
       title="服务器暂未开启收费续费功能"
       type="warning"
       show-icon
@@ -22,13 +22,18 @@
       class="renew-alert"
     />
 
-    <section class="package-grid">
+    <section v-loading="loading" class="package-grid">
       <article
         v-for="item in packages"
         :key="item.id"
+        role="button"
+        tabindex="0"
+        :aria-pressed="Boolean(selectedPackage && selectedPackage.id === item.id)"
         class="package-card"
         :class="{ selected: selectedPackage && selectedPackage.id === item.id }"
         @click="selectedPackage = item"
+        @keydown.enter.prevent="selectedPackage = item"
+        @keydown.space.prevent="selectedPackage = item"
       >
         <div class="package-months">{{ item.months }}个月</div>
         <div class="package-name">{{ item.name }}</div>
@@ -75,6 +80,8 @@ export default {
   data() {
     return {
       enabled: false,
+      loaded: false,
+      loading: false,
       user: {},
       packages: [],
       selectedPackage: null,
@@ -104,29 +111,39 @@ export default {
   },
   methods: {
     async loadInfo() {
-      const res = await getBillingInfo()
-      const data = res.data || {}
-      this.enabled = !!data.enabled
-      this.user = data.user || {}
-      this.packages = data.packages || []
-      this.selectedPackage = this.packages[0] || null
+      this.loading = true
+      try {
+        const res = await getBillingInfo()
+        const data = res.data || {}
+        this.enabled = !!data.enabled
+        this.user = data.user || {}
+        this.packages = data.packages || []
+        this.selectedPackage = this.packages[0] || null
+      } catch {
+        // 请求拦截器已提示错误
+      } finally {
+        this.loaded = true
+        this.loading = false
+      }
     },
     formatMoney(cents) {
       return `¥${((Number(cents) || 0) / 100).toFixed(2)}`
     },
     async createOrder() {
-      if (!this.selectedPackage) return
+      if (!this.selectedPackage || this.creating) return
       this.creating = true
       try {
         const res = await createBillingOrder({ package_id: this.selectedPackage.id })
         this.order = res.data
         this.startPolling()
+      } catch {
+        // 请求拦截器已提示错误
       } finally {
         this.creating = false
       }
     },
     async queryOrder() {
-      if (!this.order) return
+      if (!this.order || this.querying) return
       this.querying = true
       try {
         const res = await queryBillingOrder({ out_trade_no: this.order.out_trade_no })
@@ -134,8 +151,10 @@ export default {
         if (this.order.status === 'SUCCESS') {
           ElMessage.success('续费成功')
           this.stopPolling()
-          this.loadInfo()
+          void this.loadInfo()
         }
+      } catch {
+        // 轮询偶发失败时不中断定时器
       } finally {
         this.querying = false
       }
@@ -143,7 +162,7 @@ export default {
     startPolling() {
       this.stopPolling()
       this.pollTimer = window.setInterval(() => {
-        this.queryOrder()
+        void this.queryOrder()
       }, 5000)
     },
     stopPolling() {
@@ -169,6 +188,7 @@ export default {
   justify-content: space-between;
   gap: 16px;
   padding: 24px;
+  border-radius: 20px;
   border: 1px solid var(--platform-border-light);
   background: var(--platform-shell);
 
@@ -193,15 +213,15 @@ export default {
 }
 
 .expire-ok {
-  color: #9effea !important;
-  border-color: rgba(54, 240, 203, 0.34) !important;
-  background: rgba(17, 89, 80, 0.28) !important;
+  color: var(--action-at-text, #9effea) !important;
+  border-color: var(--action-at-border, rgba(54, 240, 203, 0.34)) !important;
+  background: var(--action-at-bg, rgba(17, 89, 80, 0.28)) !important;
 }
 
 .expire-danger {
-  color: #ffb7c8 !important;
-  border-color: rgba(255, 116, 145, 0.32) !important;
-  background: rgba(89, 28, 45, 0.28) !important;
+  color: var(--action-delete-text, #ffb7c8) !important;
+  border-color: var(--action-delete-border, rgba(255, 116, 145, 0.32)) !important;
+  background: var(--action-delete-bg, rgba(89, 28, 45, 0.28)) !important;
 }
 
 .renew-alert {
@@ -217,16 +237,19 @@ export default {
 .package-card {
   min-height: 150px;
   padding: 20px;
+  border-radius: 18px;
   border: 1px solid var(--platform-border-light);
   background: var(--platform-shell);
   cursor: pointer;
   transition:
     border-color 0.2s ease,
+    box-shadow 0.2s ease,
     transform 0.2s ease;
 
   &.selected,
   &:hover {
-    border-color: rgba(54, 240, 203, 0.52);
+    border-color: var(--platform-border-strong);
+    box-shadow: 0 12px 26px var(--platform-accent-12);
     transform: translateY(-1px);
   }
 }
@@ -244,7 +267,7 @@ export default {
 
 .package-price {
   margin-top: 18px;
-  color: #9effea;
+  color: var(--platform-accent);
   font-size: 22px;
   font-weight: 800;
 }
@@ -261,6 +284,7 @@ export default {
   gap: 24px;
   align-items: center;
   padding: 24px;
+  border-radius: 20px;
   border: 1px solid var(--platform-border-light);
   background: var(--platform-shell);
 }
@@ -270,6 +294,7 @@ export default {
   height: 280px;
   display: grid;
   place-items: center;
+  border-radius: 14px;
   background: #fff;
 
   img {

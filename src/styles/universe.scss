@@ -10,6 +10,19 @@ $universe-border: var(--platform-border, rgba(104, 176, 255, 0.14));
 $universe-border-strong: var(--platform-border-strong, rgba(54, 240, 203, 0.28));
 
 .universe-page {
+  --platform-ink: #f4f8ff;
+  --platform-ink-dim: rgba(228, 239, 255, 0.72);
+  --platform-on-accent: #061322;
+  --platform-shell: linear-gradient(145deg, rgba(10, 23, 41, 0.86) 0%, rgba(12, 29, 50, 0.78) 100%);
+  --platform-surface: rgba(12, 31, 58, 0.78);
+  --platform-surface-soft: rgba(12, 31, 58, 0.56);
+  --platform-deep: rgba(10, 23, 41, 0.78);
+  --platform-deep-90: rgba(10, 23, 41, 0.92);
+  --platform-deep-98: rgba(10, 23, 41, 0.98);
+  --platform-border: rgba(104, 176, 255, 0.18);
+  --platform-border-strong: rgba(54, 240, 203, 0.34);
+  --platform-accent: #8ff9de;
+  --platform-accent-2: #3f8dff;
   position: fixed;
   inset: 0;
   overflow: hidden;
@@ -467,6 +480,14 @@ $universe-border-strong: var(--platform-border-strong, rgba(54, 240, 203, 0.28))
 
 // ---------- 设备抽屉 ----------
 .universe-device-drawer {
+  --platform-ink: #f4f8ff;
+  --platform-ink-dim: rgba(228, 239, 255, 0.72);
+  --platform-surface: rgba(12, 31, 58, 0.78);
+  --platform-deep-98: rgba(10, 23, 41, 0.98);
+  --platform-border: rgba(104, 176, 255, 0.18);
+  --platform-border-strong: rgba(54, 240, 203, 0.34);
+  --platform-accent: #8ff9de;
+  --platform-accent-2: #3f8dff;
   --el-drawer-bg-color: rgba(10, 23, 41, 0.98);
   background: linear-gradient(
     160deg,

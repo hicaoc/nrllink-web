@@ -65,14 +65,15 @@ export default {
         if (currentIndex < 0) return
         const prevTag = tagList[currentIndex - 1]
         const nextTag = tagList[currentIndex + 1]
-        if (!prevTag || !nextTag || !prevTag.$el || !nextTag.$el) return
+        const prevEl = prevTag?.$el || prevTag
+        const nextEl = nextTag?.$el || nextTag
+        if (!prevEl || !nextEl) return
 
         // the tag's offsetLeft after of nextTag
-        const afterNextTagOffsetLeft =
-          nextTag.$el.offsetLeft + nextTag.$el.offsetWidth + tagAndTagSpacing
+        const afterNextTagOffsetLeft = nextEl.offsetLeft + nextEl.offsetWidth + tagAndTagSpacing
 
         // the tag's offsetLeft before of prevTag
-        const beforePrevTagOffsetLeft = prevTag.$el.offsetLeft - tagAndTagSpacing
+        const beforePrevTagOffsetLeft = prevEl.offsetLeft - tagAndTagSpacing
 
         if (afterNextTagOffsetLeft > $scrollWrapper.scrollLeft + $containerWidth) {
           $scrollWrapper.scrollLeft = afterNextTagOffsetLeft - $containerWidth

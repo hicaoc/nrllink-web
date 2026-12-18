@@ -59,7 +59,7 @@ router.onError((error) => {
   ElMessage.error('页面资源加载失败，请强制刷新（Ctrl+F5）后重试')
 })
 
-router.beforeEach(async (to, from) => {
+router.beforeEach(async (to, _from) => {
   const userStore = useUserStore(pinia)
   const permissionStore = usePermissionStore(pinia)
   // start progress bar
@@ -105,7 +105,7 @@ router.beforeEach(async (to, from) => {
       userStore.resetToken()
       ElMessage.error(error?.message || error || 'Has Error')
       NProgress.done()
-      return `/login?redirect=${to.path}`
+      return `/login?redirect=${encodeURIComponent(to.fullPath)}`
     }
   }
 
@@ -116,7 +116,7 @@ router.beforeEach(async (to, from) => {
   }
   // other pages that do not have permission to access are redirected to the login page.
   NProgress.done()
-  return `/login?redirect=${to.path}`
+  return `/login?redirect=${encodeURIComponent(to.fullPath)}`
 })
 
 router.afterEach(() => {

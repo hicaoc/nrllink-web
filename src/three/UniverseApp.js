@@ -793,7 +793,7 @@ export default class UniverseApp {
     this._drag = { button: event.button, x: event.clientX, y: event.clientY, moved: false }
   }
 
-  _handlePointerUp(event) {
+  _handlePointerUp() {
     if (this._disposed) return
     const drag = this._drag
     this._drag = null

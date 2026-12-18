@@ -273,16 +273,18 @@
           <div v-else class="image-empty-state">{{ $t('register.noLicense') }}</div>
         </div>
 
-        <div
-          v-if="showlicenseFullScreen"
-          class="fullscreen-overlay"
-          @click.self="closelicenseFullScreen"
-        >
-          <img :src="originallicenseImage" :alt="$t('reg.license')" class="fullscreen-image" />
-          <button class="close-button" @click="closelicenseFullScreen">
-            {{ $t('register.close') }}
-          </button>
-        </div>
+        <teleport to="body">
+          <div
+            v-if="showlicenseFullScreen"
+            class="register-license-fullscreen-overlay"
+            @click.self="closelicenseFullScreen"
+          >
+            <img :src="originallicenseImage" :alt="$t('reg.license')" class="fullscreen-image" />
+            <button type="button" class="close-button" @click="closelicenseFullScreen">
+              {{ $t('register.close') }}
+            </button>
+          </div>
+        </teleport>
       </el-form>
 
       <template #footer>
@@ -753,6 +755,7 @@ export default {
   border: 1px solid var(--platform-border-light);
 }
 .register-card__row--stack {
+  display: flex;
   align-items: flex-start;
   flex-direction: column;
 }
@@ -802,8 +805,8 @@ export default {
   max-width: 100%;
   padding: 10px;
   border-radius: 18px;
-  border: 1px solid rgba(104, 176, 255, 0.14);
-  background: rgba(8, 23, 45, 0.72);
+  border: 1px solid var(--platform-border);
+  background: var(--platform-surface-80);
 }
 
 .license-preview-image {
@@ -814,42 +817,6 @@ export default {
 
 .image-empty-state {
   color: var(--platform-empty-text, rgba(228, 239, 255, 0.52));
-}
-
-.fullscreen-overlay {
-  position: fixed;
-  inset: 0;
-  background: rgba(3, 8, 18, 0.88);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  z-index: 1000;
-  backdrop-filter: blur(4px);
-}
-
-.fullscreen-image {
-  max-width: 90%;
-  max-height: 90%;
-  border: 1px solid rgba(104, 176, 255, 0.18);
-  border-radius: 16px;
-  box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
-}
-
-.close-button {
-  position: absolute;
-  top: 20px;
-  right: 20px;
-  background: linear-gradient(135deg, rgba(82, 24, 42, 0.84) 0%, rgba(56, 18, 34, 0.92) 100%);
-  color: #fff;
-  border: 1px solid rgba(255, 116, 145, 0.36);
-  padding: 10px 15px;
-  border-radius: 12px;
-  font-size: 14px;
-  cursor: pointer;
-}
-
-.close-button:hover {
-  filter: brightness(1.08);
 }
 
 @media (max-width: 768px) {
@@ -910,6 +877,44 @@ export default {
   .register-card__actions .compact-btn {
     width: 100%;
     margin: 0 !important;
+  }
+}
+</style>
+
+<style lang="scss">
+.register-license-fullscreen-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(3, 8, 18, 0.88);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 3500;
+  backdrop-filter: blur(4px);
+
+  .fullscreen-image {
+    max-width: 90%;
+    max-height: 90%;
+    border: 1px solid rgba(104, 176, 255, 0.18);
+    border-radius: 16px;
+    box-shadow: 0 24px 56px rgba(0, 0, 0, 0.45);
+  }
+
+  .close-button {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    background: linear-gradient(135deg, rgba(82, 24, 42, 0.84) 0%, rgba(56, 18, 34, 0.92) 100%);
+    color: #fff;
+    border: 1px solid rgba(255, 116, 145, 0.36);
+    padding: 10px 15px;
+    border-radius: 12px;
+    font-size: 14px;
+    cursor: pointer;
+
+    &:hover {
+      filter: brightness(1.08);
+    }
   }
 }
 </style>

@@ -71,23 +71,29 @@ export const useUserStore = defineStore('user', {
       return data
     },
     async logout() {
-      await logout(this.token)
-      this.token = ''
-      this.roles = []
-      this.id = 0
-      this.name = ''
-      this.phone = ''
-      this.callsign = ''
-      this.dmrid = ''
-      this.mdcid = ''
-      this.status = 0
-      this.expire_time = ''
-      this.package_type = 0
-      this.billing_enabled = false
-      this.avatar = ''
-      this.introduction = ''
-      removeToken()
-      resetRouter()
+      try {
+        await logout(this.token)
+      } catch {
+        // 即使后端登出请求失败（如 token 已失效或网络异常），仍需清理本地登录态
+      } finally {
+        this.token = ''
+        this.roles = []
+        this.routes = []
+        this.id = 0
+        this.name = ''
+        this.phone = ''
+        this.callsign = ''
+        this.dmrid = ''
+        this.mdcid = ''
+        this.status = 0
+        this.expire_time = ''
+        this.package_type = 0
+        this.billing_enabled = false
+        this.avatar = ''
+        this.introduction = ''
+        removeToken()
+        resetRouter()
+      }
     },
     resetToken() {
       this.token = ''

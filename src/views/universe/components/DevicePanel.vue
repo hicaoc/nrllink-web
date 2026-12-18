@@ -2,7 +2,7 @@
   <el-drawer
     v-model="drawerVisible"
     class="universe-device-drawer"
-    size="420px"
+    size="min(420px, 100vw)"
     :title="drawerTitle"
     direction="rtl"
   >

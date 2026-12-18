@@ -1,11 +1,11 @@
 :root {
-  --el-color-primary: var(--platform-accent) !important;
-  --el-color-primary-light-3: var(--platform-accent-34) !important;
-  --el-color-primary-light-5: var(--platform-accent-42) !important;
-  --el-color-primary-light-7: var(--platform-accent-62) !important;
-  --el-color-primary-light-8: var(--platform-accent-72) !important;
-  --el-color-primary-light-9: var(--platform-accent-85) !important;
-  --el-color-primary-dark-2: var(--platform-accent-2) !important;
+  --el-color-primary: var(--platform-accent);
+  --el-color-primary-light-3: var(--platform-accent-62);
+  --el-color-primary-light-5: var(--platform-accent-42);
+  --el-color-primary-light-7: var(--platform-accent-25);
+  --el-color-primary-light-8: var(--platform-accent-16);
+  --el-color-primary-light-9: var(--platform-accent-08);
+  --el-color-primary-dark-2: var(--platform-accent-2);
   --el-color-success: var(--platform-accent) !important;
   --el-color-warning: #ffba00 !important;
   --el-color-danger: #ff4949 !important;
@@ -26,11 +26,13 @@
   --el-fill-color-light: var(--platform-accent-16) !important;
   --el-fill-color-lighter: var(--platform-surface-80) !important;
   --el-fill-color-extra-light: var(--platform-surface-xlight) !important;
-  --el-mask-color: rgba(10, 23, 41, 0.72) !important;
-  --el-mask-color-extra-light: rgba(10, 23, 41, 0.42) !important;
+  --el-mask-color: var(--platform-deep-86) !important;
+  --el-mask-color-extra-light: var(--platform-surface-soft) !important;
 
   --platform-ink: #f4f8ff;
   --platform-ink-dim: rgba(228, 239, 255, 0.72);
+  --platform-on-accent: #061322;
+  --platform-warn: #f59e0b;
   --platform-shell: linear-gradient(145deg, rgba(10, 23, 41, 0.82) 0%, rgba(12, 29, 50, 0.72) 100%);
   --platform-surface: rgba(12, 31, 58, 0.74);
   --platform-surface-soft: rgba(12, 31, 58, 0.52);
@@ -149,9 +151,9 @@ html {
   padding: 24px;
   background: radial-gradient(
     980px 460px at 18% -14%,
-    var(--platform-accent-2) 0%,
-    var(--platform-surface) 56%,
-    var(--platform-surface-soft) 100%
+    var(--platform-accent-16) 0%,
+    var(--platform-deep-98) 58%,
+    var(--platform-deep-90) 100%
   );
   color: var(--platform-ink);
 }
@@ -206,19 +208,45 @@ html {
   color: var(--platform-ink) !important;
 }
 
-@media (max-width: 768px) {
-  .platform-theme-page .pagination-container .el-pagination__sizes {
-    min-width: 112px;
-  }
+.platform-theme-dropdown.el-popper {
+  background: var(--platform-deep-98) !important;
+  border: 1px solid var(--platform-border) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34) !important;
+  border-radius: 14px !important;
+}
 
-  .platform-theme-page .pagination-container .btn-prev,
-  .platform-theme-page .pagination-container .btn-next,
-  .platform-theme-page .pagination-container .el-pager li {
-    min-width: 34px;
-    height: 34px;
-    line-height: 32px;
-    margin: 0 !important;
-  }
+.platform-theme-dropdown .el-dropdown-menu {
+  background: transparent !important;
+  border: none !important;
+  padding: 6px !important;
+}
+
+.platform-theme-dropdown .el-dropdown-menu__item {
+  border-radius: 10px;
+  color: var(--platform-ink) !important;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+
+.platform-theme-dropdown .el-dropdown-menu__item:hover,
+.platform-theme-dropdown .el-dropdown-menu__item:focus {
+  background: linear-gradient(
+    90deg,
+    var(--platform-accent) 0%,
+    var(--platform-accent-2) 100%
+  ) !important;
+  color: var(--platform-on-accent, #061322) !important;
+}
+
+.platform-theme-dropdown .el-dropdown-menu__item:hover .theme-check,
+.platform-theme-dropdown .el-dropdown-menu__item:focus .theme-check {
+  color: var(--platform-on-accent, #061322) !important;
+}
+
+.platform-theme-dropdown .el-popper__arrow::before {
+  background: var(--platform-deep-98) !important;
+  border-color: var(--platform-border) !important;
 }
 
 .platform-theme-page .filter-container .el-input__wrapper,
@@ -321,6 +349,8 @@ html {
 .platform-theme-page .el-button--primary {
   background: linear-gradient(90deg, var(--platform-accent) 0%, var(--platform-accent-2) 100%);
   border: none;
+  color: var(--platform-on-accent, #061322) !important;
+  font-weight: 600;
   box-shadow: 0 12px 28px var(--platform-accent-22);
 }
 
@@ -862,7 +892,8 @@ html {
     var(--platform-accent-2) 100%
   ) !important;
   box-shadow: 0 12px 28px var(--platform-accent-22);
-  color: var(--platform-deep) !important;
+  color: var(--platform-on-accent, #061322) !important;
+  font-weight: 600;
 }
 
 .platform-theme-dialog .el-popconfirm__main,
@@ -871,6 +902,11 @@ html {
 }
 
 @media (max-width: 768px) {
+  .platform-theme-dialog.el-dialog:not(.is-fullscreen) {
+    width: 94vw !important;
+    max-width: 94vw !important;
+  }
+
   .platform-theme-page {
     padding: 16px;
   }
@@ -1016,7 +1052,7 @@ html {
     var(--platform-accent-2) 100%
   ) !important;
   border-color: transparent !important;
-  color: var(--platform-deep) !important;
+  color: var(--platform-on-accent, #061322) !important;
   font-weight: 700;
 }
 
@@ -1069,17 +1105,43 @@ html {
   }
 }
 
-@media (max-width: 768px) {
-  .platform-theme-page .pagination-container .el-pagination__sizes {
-    min-width: 112px;
-  }
+.platform-theme-dropdown.el-popper {
+  background: var(--platform-deep-98) !important;
+  border: 1px solid var(--platform-border) !important;
+  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.34) !important;
+  border-radius: 14px !important;
+}
 
-  .platform-theme-page .pagination-container .btn-prev,
-  .platform-theme-page .pagination-container .btn-next,
-  .platform-theme-page .pagination-container .el-pager li {
-    min-width: 34px;
-    height: 34px;
-    line-height: 32px;
-    margin: 0 !important;
-  }
+.platform-theme-dropdown .el-dropdown-menu {
+  background: transparent !important;
+  border: none !important;
+  padding: 6px !important;
+}
+
+.platform-theme-dropdown .el-dropdown-menu__item {
+  border-radius: 10px;
+  color: var(--platform-ink) !important;
+  transition:
+    background 0.16s ease,
+    color 0.16s ease;
+}
+
+.platform-theme-dropdown .el-dropdown-menu__item:hover,
+.platform-theme-dropdown .el-dropdown-menu__item:focus {
+  background: linear-gradient(
+    90deg,
+    var(--platform-accent) 0%,
+    var(--platform-accent-2) 100%
+  ) !important;
+  color: var(--platform-on-accent, #061322) !important;
+}
+
+.platform-theme-dropdown .el-dropdown-menu__item:hover .theme-check,
+.platform-theme-dropdown .el-dropdown-menu__item:focus .theme-check {
+  color: var(--platform-on-accent, #061322) !important;
+}
+
+.platform-theme-dropdown .el-popper__arrow::before {
+  background: var(--platform-deep-98) !important;
+  border-color: var(--platform-border) !important;
 }

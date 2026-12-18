@@ -179,12 +179,15 @@ export default {
             return
           }
 
+          const passwordChanged = Boolean(profilePayload.password)
           await this.getInfo()
           this.$emit('updated')
           this.syncForm()
           ElMessage.success(
-            this.form.password ? '资料和密码已更新' : profileResponse?.data?.message || '修改成功'
+            passwordChanged ? '资料和密码已更新' : profileResponse?.data?.message || '修改成功'
           )
+        } catch {
+          // 请求拦截器已提示错误
         } finally {
           this.submitting = false
         }

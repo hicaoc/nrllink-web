@@ -10,81 +10,88 @@
     <breadcrumb id="breadcrumb-container" class="breadcrumb-container" />
 
     <div class="right-menu">
-      <template v-if="device !== 'mobile'">
-        <div class="right-menu-item">{{ name }}</div>
-        <div class="right-menu-item">{{ callsign }}</div>
-        <button
-          v-if="billingEnabled"
-          class="expire-toggle right-menu-item hover-effect"
-          :class="`expire-toggle--${expireLevel}`"
-          :title="$t('navbar.renew')"
-          @click="goRenew"
-        >
-          {{ expireText }}
-        </button>
+      <div v-if="device !== 'mobile'" class="right-menu-item">{{ name }}</div>
+      <div v-if="device !== 'mobile'" class="right-menu-item">{{ callsign }}</div>
+      <button
+        v-if="billingEnabled && device !== 'mobile'"
+        type="button"
+        class="expire-toggle right-menu-item hover-effect"
+        :class="`expire-toggle--${expireLevel}`"
+        :title="$t('navbar.renew')"
+        @click="goRenew"
+      >
+        {{ expireText }}
+      </button>
 
-        <button class="lang-toggle right-menu-item hover-effect" @click="toggleLanguage">
-          {{ language === 'zh' ? 'EN' : '中' }}
-        </button>
+      <button
+        type="button"
+        class="lang-toggle right-menu-item hover-effect"
+        :aria-label="language === 'zh' ? $t('login.switchToEnglish') : $t('login.switchToChinese')"
+        @click="toggleLanguage"
+      >
+        {{ language === 'zh' ? 'EN' : '中' }}
+      </button>
 
-        <el-dropdown
-          class="theme-picker-container right-menu-item hover-effect"
-          trigger="click"
-          popper-class="platform-theme-user-dropdown"
-        >
-          <div class="theme-trigger">
-            <span class="theme-icon">{{ currentTheme.icon }}</span>
-            <span class="theme-name">{{ currentTheme.name }}</span>
-          </div>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <el-dropdown-item v-for="(theme, key) in themes" :key="key" @click="switchTheme(key)">
-                <span class="theme-option">
-                  <span class="theme-option-icon">{{ theme.icon }}</span>
-                  <span class="theme-option-name">{{ theme.name }}</span>
-                  <el-icon v-if="platformThemeKey === key" class="theme-check"><Check /></el-icon>
-                </span>
-              </el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
+      <el-dropdown
+        class="theme-picker-container right-menu-item hover-effect"
+        trigger="click"
+        popper-class="platform-theme-user-dropdown"
+      >
+        <div class="theme-trigger">
+          <span class="theme-icon">{{ currentTheme.icon }}</span>
+          <span v-if="device !== 'mobile'" class="theme-name">{{ currentTheme.name }}</span>
+        </div>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <el-dropdown-item v-for="(theme, key) in themes" :key="key" @click="switchTheme(key)">
+              <span class="theme-option">
+                <span class="theme-option-icon">{{ theme.icon }}</span>
+                <span class="theme-option-name">{{ theme.name }}</span>
+                <el-icon v-if="platformThemeKey === key" class="theme-check"><Check /></el-icon>
+              </span>
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
 
-        <el-dropdown
-          class="avatar-container right-menu-item hover-effect"
-          trigger="click"
-          popper-class="platform-theme-user-dropdown"
-        >
-          <div class="avatar-wrapper">
-            <img
-              v-if="avatarUrl && !avatarLoadFailed"
-              :src="avatarUrl"
-              class="user-avatar"
-              alt="用户头像"
-              @error="avatarLoadFailed = true"
-            />
-            <span v-else class="user-avatar user-avatar--fallback" aria-label="默认用户头像">
-              <el-icon><UserFilled /></el-icon>
-            </span>
-            <el-icon class="el-icon-caret-bottom">
-              <CaretBottom />
-            </el-icon>
-          </div>
-          <template #dropdown>
-            <el-dropdown-menu>
-              <router-link to="/profile/index">
-                <el-dropdown-item>{{ $t('navbar.profile') }}</el-dropdown-item>
-              </router-link>
-              <router-link to="/dashboard">
-                <el-dropdown-item>{{ $t('navbar.dashboard') }}</el-dropdown-item>
-              </router-link>
+      <el-dropdown
+        class="avatar-container right-menu-item hover-effect"
+        trigger="click"
+        popper-class="platform-theme-user-dropdown"
+      >
+        <div class="avatar-wrapper">
+          <img
+            v-if="avatarUrl && !avatarLoadFailed"
+            :src="avatarUrl"
+            class="user-avatar"
+            alt="用户头像"
+            @error="avatarLoadFailed = true"
+          />
+          <span v-else class="user-avatar user-avatar--fallback" aria-label="默认用户头像">
+            <el-icon><UserFilled /></el-icon>
+          </span>
+          <el-icon class="el-icon-caret-bottom">
+            <CaretBottom />
+          </el-icon>
+        </div>
+        <template #dropdown>
+          <el-dropdown-menu>
+            <router-link to="/profile/index">
+              <el-dropdown-item>{{ $t('navbar.profile') }}</el-dropdown-item>
+            </router-link>
+            <router-link to="/dashboard">
+              <el-dropdown-item>{{ $t('navbar.dashboard') }}</el-dropdown-item>
+            </router-link>
+            <el-dropdown-item v-if="billingEnabled && device === 'mobile'" @click="goRenew">
+              {{ $t('navbar.renew') }} ({{ expireText }})
+            </el-dropdown-item>
 
-              <el-dropdown-item divided>
-                <span style="display: block" @click="logout">{{ $t('navbar.logOut') }}</span>
-              </el-dropdown-item>
-            </el-dropdown-menu>
-          </template>
-        </el-dropdown>
-      </template>
+            <el-dropdown-item divided @click="logout">
+              <span style="display: block">{{ $t('navbar.logOut') }}</span>
+            </el-dropdown-item>
+          </el-dropdown-menu>
+        </template>
+      </el-dropdown>
     </div>
   </div>
 </template>
@@ -95,6 +102,7 @@ import { pinia } from '@/store'
 import { useAppStore } from '@/store/modules/app'
 import { useUserStore } from '@/store/modules/user'
 import { useSettingsStore } from '@/store/modules/settings'
+import { useTagsViewStore } from '@/store/modules/tagsView'
 import { themes } from '@/styles/themes'
 import { setPlatformTheme } from '@/utils/theme'
 import Breadcrumb from '@/components/Breadcrumb/index.vue'
@@ -173,8 +181,11 @@ export default {
     }
 
     const logout = async () => {
+      const currentFullPath = router.currentRoute.value.fullPath || '/'
       await userStore.logout()
-      router.push(`/login?redirect=${window.location.pathname}`)
+      const tagsViewStore = useTagsViewStore(pinia)
+      tagsViewStore.delAllViews()
+      router.push(`/login?redirect=${encodeURIComponent(currentFullPath)}`)
     }
 
     const goRenew = () => {
@@ -239,7 +250,7 @@ export default {
       var(--platform-accent) 0%,
       var(--platform-accent-2) 100%
     ) !important;
-    color: var(--platform-ink) !important;
+    color: var(--platform-on-accent, #061322) !important;
     transform: translateX(2px);
   }
 
@@ -319,7 +330,7 @@ export default {
         transition: background 0.3s;
 
         &:hover {
-          background: rgba(var(--platform-accent), 0.1);
+          background: var(--platform-accent-10);
         }
       }
     }
@@ -372,15 +383,15 @@ export default {
       }
 
       &.expire-toggle--warning {
-        color: #ffe08a;
-        border-color: rgba(255, 196, 61, 0.45);
-        background: rgba(89, 66, 17, 0.28);
+        color: var(--action-change-text, #ffe08a);
+        border-color: var(--action-change-border, rgba(255, 196, 61, 0.45));
+        background: var(--action-change-bg, rgba(89, 66, 17, 0.28));
       }
 
       &.expire-toggle--danger {
-        color: #ffb7c8;
-        border-color: rgba(255, 116, 145, 0.45);
-        background: rgba(89, 28, 45, 0.28);
+        color: var(--action-delete-text, #ffb7c8);
+        border-color: var(--action-delete-border, rgba(255, 116, 145, 0.45));
+        background: var(--action-delete-bg, rgba(89, 28, 45, 0.28));
       }
     }
 

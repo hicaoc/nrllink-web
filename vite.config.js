@@ -24,7 +24,6 @@ export default defineConfig(({ mode }) => {
         'public/**',
         'dist/**',
         '*.md',
-        'src/assets/custom-theme/**',
         'src/auto-imports.d.ts',
         'src/components.d.ts',
       ],
@@ -95,10 +94,7 @@ export default defineConfig(({ mode }) => {
           manualChunks(id) {
             if (id.includes('node_modules')) {
               if (id.includes('/three/')) return 'three'
-              if (id.includes('/xlsx/')) return 'xlsx'
               if (id.includes('/element-plus/')) return 'element-plus'
-              if (id.includes('/echarts/')) return 'echarts'
-              if (id.includes('/codemirror/')) return 'codemirror'
               return 'vendor'
             }
             return undefined

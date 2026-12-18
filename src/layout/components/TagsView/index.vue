@@ -97,6 +97,9 @@ export default {
     this.initTags()
     this.addTags()
   },
+  beforeUnmount() {
+    document.body.removeEventListener('click', this.closeMenu)
+  },
   methods: {
     generateTitle, // generateTitle by vue-i18n
     isActive(route) {
@@ -171,6 +174,7 @@ export default {
       })
     },
     closeSelectedTag(view) {
+      if (view && view.meta && view.meta.affix) return
       const tagsViewStore = useTagsViewStore()
       const { visitedViews } = tagsViewStore.delView(view)
       if (this.isActive(view)) {
@@ -329,7 +333,7 @@ export default {
 
       &:hover {
         background: var(--platform-accent);
-        color: var(--platform-ink);
+        color: var(--platform-on-accent, #071422);
       }
     }
   }

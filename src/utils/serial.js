@@ -70,11 +70,11 @@ export class SerialATClient {
 
     this._disconnectHandler = () => {
       this._emit('sys', 'device disconnected')
-      this.disconnect()
+      void this.disconnect()
     }
     this.port.addEventListener('disconnect', this._disconnectHandler)
 
-    this._readLoop()
+    void this._readLoop()
   }
 
   async _readLoop() {
@@ -95,7 +95,7 @@ export class SerialATClient {
       } finally {
         try {
           this.reader.releaseLock()
-        } catch (e) {
+        } catch {
           /* ignore */
         }
         this.reader = null
@@ -194,14 +194,15 @@ export class SerialATClient {
         .write(payload)
         .catch((error) => {
           if (this.binaryWaiter) {
-            this._settleBinaryWaiter(null)
+            clearTimeout(this.binaryWaiter.timer)
+            this.binaryWaiter = null
           }
           reject(error)
         })
         .finally(() => {
           try {
             writer.releaseLock()
-          } catch (e) {
+          } catch {
             /* ignore */
           }
         })
@@ -229,7 +230,7 @@ export class SerialATClient {
     } finally {
       try {
         writer.releaseLock()
-      } catch (e) {
+      } catch {
         /* ignore */
       }
     }
@@ -294,14 +295,15 @@ export class SerialATClient {
         .write(payload)
         .catch((error) => {
           if (this.waiter) {
-            this._settleWaiter()
+            clearTimeout(this.waiter.timer)
+            this.waiter = null
           }
           reject(error)
         })
         .finally(() => {
           try {
             writer.releaseLock()
-          } catch (e) {
+          } catch {
             /* ignore */
           }
         })
@@ -349,6 +351,7 @@ export class SerialATClient {
   }
 
   async disconnect() {
+    const wasConnected = Boolean(this.port || this.keepReading)
     this.keepReading = false
 
     if (this.waiter) {
@@ -362,7 +365,7 @@ export class SerialATClient {
     if (this.port && this._disconnectHandler) {
       try {
         this.port.removeEventListener('disconnect', this._disconnectHandler)
-      } catch (e) {
+      } catch {
         /* ignore */
       }
       this._disconnectHandler = null
@@ -371,7 +374,7 @@ export class SerialATClient {
     if (this.reader) {
       try {
         await this.reader.cancel()
-      } catch (e) {
+      } catch {
         /* ignore */
       }
     }
@@ -379,12 +382,15 @@ export class SerialATClient {
     if (this.port) {
       try {
         await this.port.close()
-      } catch (e) {
+      } catch {
         /* ignore */
       }
       this.port = null
     }
 
     this._emit('sys', 'port closed')
+    if (wasConnected && typeof this.onDisconnect === 'function') {
+      this.onDisconnect()
+    }
   }
 }

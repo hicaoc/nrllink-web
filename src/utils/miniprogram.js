@@ -8,8 +8,19 @@ export function isMiniProgramEnv() {
 
 // 跳回小程序指定页面。jweixin 未注入时动态加载；加载失败调用 onError（由调用方回退到普通 Web 流程）
 export function reLaunchToMiniProgram(url, onError) {
+  const fail = () => {
+    if (typeof onError === 'function') onError()
+  }
   const doJump = () => {
-    window.wx.miniProgram.reLaunch({ url })
+    if (
+      window.wx &&
+      window.wx.miniProgram &&
+      typeof window.wx.miniProgram.reLaunch === 'function'
+    ) {
+      window.wx.miniProgram.reLaunch({ url })
+    } else {
+      fail()
+    }
   }
   if (window.wx && window.wx.miniProgram) {
     doJump()
@@ -18,8 +29,6 @@ export function reLaunchToMiniProgram(url, onError) {
   const script = document.createElement('script')
   script.src = 'https://res.wx.qq.com/open/js/jweixin-1.3.2.js'
   script.onload = doJump
-  script.onerror = () => {
-    if (typeof onError === 'function') onError()
-  }
+  script.onerror = fail
   document.head.appendChild(script)
 }

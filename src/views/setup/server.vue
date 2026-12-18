@@ -518,7 +518,7 @@ export default {
       })
     },
     handleDelete(row) {
-      ElMessageBox.confirm('此操作将永久删除该群组, 是否继续?', '提示', {
+      ElMessageBox.confirm('此操作将永久删除该服务器, 是否继续?', '提示', {
         confirmButtonText: '确定',
         cancelButtonText: '取消',
         type: 'warning',
@@ -526,16 +526,19 @@ export default {
         .then(() => {
           deleteServer(row)
             .then((response) => {
+              const index = this.list.indexOf(row)
+              if (index !== -1) {
+                this.list.splice(index, 1)
+              }
               const message = response?.data?.message || '删除成功'
               ElMessage.success(message)
-              this.listLoading = false
             })
             .catch(() => {
               ElMessage.warning('删除失败')
             })
-
-          const index = this.list.indexOf(row)
-          this.list.splice(index, 1)
+            .finally(() => {
+              this.listLoading = false
+            })
         })
         .catch(() => {
           ElMessage.info('已取消删除')
@@ -833,6 +836,7 @@ export default {
   border: 1px solid var(--platform-border-light);
 }
 .server-card__row--stack {
+  display: flex;
   align-items: flex-start;
   flex-direction: column;
 }

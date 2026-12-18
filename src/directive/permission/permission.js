@@ -14,8 +14,8 @@ export default {
         return permissionRoles.includes(role)
       })
 
-      if (!hasPermission) {
-        el.parentNode && el.parentNode.removeChild(el)
+      if (!hasPermission && el.parentNode) {
+        el.parentNode.removeChild(el)
       }
     } else {
       throw new Error(`need roles! Like v-permission="['admin','editor']"`)

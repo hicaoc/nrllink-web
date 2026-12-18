@@ -4,6 +4,8 @@ import { pinia } from '@/store'
 import { useUserStore } from '@/store/modules/user'
 import { getToken } from '@/utils/auth'
 
+let isReloginModalOpen = false
+
 // create an axios instance
 const service = axios.create({
   baseURL: import.meta.env.VITE_BASE_API, // url = base url + request url
@@ -60,16 +62,24 @@ service.interceptors.response.use(
 
       // 50008: Illegal token; 50012: Other clients logged in; 50014: Token expired;
       if (res.code === 50008 || res.code === 50012 || res.code === 50014) {
-        // to re-login
-        ElMessageBox.confirm('您已经退出, 您可以停留在本页，或者重新登录', '确认退出', {
-          confirmButtonText: '重新登录',
-          cancelButtonText: '取消',
-          type: 'warning',
-        }).then(() => {
-          const userStore = useUserStore(pinia)
-          userStore.resetToken()
-          location.reload()
-        })
+        if (!isReloginModalOpen) {
+          isReloginModalOpen = true
+          // to re-login
+          ElMessageBox.confirm('您已经退出, 您可以停留在本页，或者重新登录', '确认退出', {
+            confirmButtonText: '重新登录',
+            cancelButtonText: '取消',
+            type: 'warning',
+          })
+            .then(() => {
+              const userStore = useUserStore(pinia)
+              userStore.resetToken()
+              location.reload()
+            })
+            .catch(() => {})
+            .finally(() => {
+              isReloginModalOpen = false
+            })
+        }
       }
       // return Promise.reject(res.message || 'error')
       return Promise.reject(new Error(res.message || '无数据'))

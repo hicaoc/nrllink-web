@@ -553,7 +553,6 @@
             clearable
             style="width: 90%"
             class="filter-item"
-            @change="handleFilter"
           >
             <el-option
               v-for="item in groupsOptions"
@@ -877,7 +876,7 @@
                 v-model="temp.device_parm.moto_channel"
                 style="width: 95%"
                 @change="changeByte('moto_channel', temp.device_parm.moto_channel)"
-                ><el-option lable="0" :value="0" />
+                ><el-option label="0" :value="0" />
                 <el-option v-for="(item, index) in 16" :key="index" :label="item" :value="item" />
               </el-select>
             </el-form-item>
@@ -1064,7 +1063,7 @@
       v-model="dialogFormATVisible"
       width="70%"
       class="platform-theme-dialog"
-      :title="textMap[dialogStatus]"
+      :title="$t('device.at')"
       :center="device === 'mobile'"
       :fullscreen="device === 'mobile'"
     >
@@ -1142,7 +1141,9 @@
       </el-form>
 
       <template #footer>
-        <div class="dialog-footer" />
+        <div class="dialog-footer">
+          <el-button @click="dialogFormATVisible = false">{{ $t('device.close') }}</el-button>
+        </div>
       </template>
     </el-dialog>
   </div>
@@ -1356,15 +1357,15 @@ export default {
 
     getList() {
       this.listLoading = true
-      this.fetchDeviceList(this.listQuery).then((response) => {
-        // console.log('device list:', response.data)
-        this.total = response.data.total
-        this.list = (response.data.items || []).map((item) => this.normalizeDeviceRow(item))
-
-        // this.handleFilter()
-
-        this.listLoading = false
-      })
+      this.fetchDeviceList(this.listQuery)
+        .then((response) => {
+          this.total = response.data.total
+          this.list = (response.data.items || []).map((item) => this.normalizeDeviceRow(item))
+        })
+        .catch(() => {})
+        .finally(() => {
+          this.listLoading = false
+        })
     },
 
     normalizeChanName(chanName) {
@@ -1490,8 +1491,7 @@ export default {
             ElMessage.success(response?.data?.message || this.$t('device.save1wSuccess'))
           })
         } else {
-          alert(this.$t('device.freqValidation'))
-          // console.log('Form validation failed');
+          ElMessage.warning(this.$t('device.freqValidation'))
           return false
         }
       })
@@ -1559,8 +1559,6 @@ export default {
     },
 
     handleChangeAT(callsign, ssid, atcommand, data) {
-      console.log(callsign, ssid, atcommand, data)
-
       const at = {
         callsign: callsign,
         ssid: ssid,
@@ -1580,7 +1578,7 @@ export default {
     },
 
     applyrelay(val) {
-      if (val !== 0) {
+      if (val && typeof val === 'object') {
         this.temp.device_parm.one_recive_freq = val.down_freq
         this.temp.device_parm.one_transmit_freq = val.up_freq
         this.temp.device_parm.one_recive_cxcss = val.recive_ctss
@@ -1589,7 +1587,7 @@ export default {
     },
 
     applyrelay2w(val) {
-      if (val !== 0) {
+      if (val && typeof val === 'object') {
         this.temp.device_parm.two_recive_freq = val.down_freq + '0'
         this.temp.device_parm.two_transmit_freq = val.up_freq + '0'
         this.temp.device_parm.two_recive_cxcss = this.ValueFilter(val.recive_ctss, ctcssOptions)
@@ -1728,7 +1726,7 @@ export default {
 }
 </script>
 
-<style>
+<style scoped>
 .text {
   font-size: 14px;
 }

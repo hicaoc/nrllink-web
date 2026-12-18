@@ -14,10 +14,34 @@ export function isExternal(path) {
  * @param {string} str
  * @returns {Boolean}
  */
-export function validUsername(str) {
+export function validUsername(_str) {
   // const valid_map = ['admin', 'editor']
   // return valid_map.indexOf(str.trim()) >= 0
   return true
+}
+
+/**
+ * Sanitize an internal redirect path to prevent open redirects or auth callback loops.
+ * @param {unknown} raw
+ * @param {string} fallback
+ * @returns {string}
+ */
+export function sanitizeRedirect(raw, fallback = '/') {
+  if (typeof raw !== 'string') return fallback
+  const trimmed = raw.trim()
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//') || trimmed.includes('\\')) {
+    return fallback
+  }
+  const blockedPrefixes = ['/login', '/oidc-callback', '/auth-redirect']
+  if (
+    blockedPrefixes.some(
+      (prefix) =>
+        trimmed === prefix || trimmed.startsWith(`${prefix}?`) || trimmed.startsWith(`${prefix}/`)
+    )
+  ) {
+    return fallback
+  }
+  return trimmed
 }
 
 /**

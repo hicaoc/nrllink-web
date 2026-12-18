@@ -491,6 +491,7 @@ export default {
   border: 1px solid var(--platform-border-light);
 }
 .role-card__row--stack {
+  display: flex;
   align-items: flex-start;
   flex-direction: column;
 }

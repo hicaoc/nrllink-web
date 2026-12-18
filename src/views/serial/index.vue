@@ -2,7 +2,7 @@
   <div class="serial-page">
     <div class="serial-page-topbar">
       <span class="serial-page-title">{{ $t('serial.title') }}</span>
-      <router-link to="/login" class="serial-page-back"
+      <router-link :to="backRoute" class="serial-page-back"
         >‹ {{ $t('serial.backToHome') }}</router-link
       >
     </div>
@@ -415,6 +415,7 @@
 
 <script>
 import { ElMessage } from 'element-plus'
+import { getToken } from '@/utils/auth'
 import { fetchPlatformList } from '@/api/platform'
 import { ATREADMEOptions } from '@/utils/system'
 import { AT_ENUM_OPTIONS, AT_ON_OFF_KEYS } from '@/utils/at-firmware'
@@ -480,6 +481,9 @@ export default {
     }
   },
   computed: {
+    backRoute() {
+      return getToken() ? '/dashboard' : '/login'
+    },
     // 设备返回的型号 / PTT 超时若不在已知列表中，追加为可选项以免显示为空
     radioOptions() {
       if (this.reg.radio && !RADIO_MODELS.some((model) => model.id === this.reg.radio)) {
@@ -530,7 +534,7 @@ export default {
       const target = (host || '').trim()
       if (!target) return
       const url = /^https?:\/\//i.test(target) ? target : `https://${target}`
-      window.open(url, '_blank', 'noopener')
+      window.open(url, '_blank', 'noopener,noreferrer')
     },
     openServerSite() {
       this.openSite(this.basic.server)
@@ -588,11 +592,12 @@ export default {
           ElMessage.success(this.$t('serial.readSuccess'))
           return
         }
-      } catch (error) {
+      } catch {
         // 寄存器探测失败，继续按 AT 指令设备处理
+      } finally {
+        this.reading = false
       }
       this.deviceMode = 'at'
-      this.reading = false
       await this.readBasic()
     },
     // 寄存器设备：重新读取（AT+SET=READ），成功后读取固件版本（AT+VER=?）
@@ -814,9 +819,9 @@ export default {
   padding: 24px;
   background: radial-gradient(
     980px 460px at 18% -14%,
-    var(--platform-accent-2) 0%,
-    var(--platform-surface) 56%,
-    var(--platform-surface-soft) 100%
+    var(--platform-accent-16) 0%,
+    var(--platform-deep-98) 58%,
+    var(--platform-deep-90) 100%
   );
   color: var(--platform-ink);
 }
@@ -936,7 +941,7 @@ export default {
       var(--platform-accent-2) 100%
     ) !important;
     box-shadow: 0 12px 28px var(--platform-accent-22);
-    color: var(--platform-deep) !important;
+    color: var(--platform-on-accent, #071422) !important;
   }
 
   :deep(.el-button.is-text) {
@@ -1238,7 +1243,7 @@ export default {
   .log-box {
     height: 180px;
     overflow-y: auto;
-    background: rgba(0, 0, 0, 0.28);
+    background: var(--platform-deep-86);
     border: 1px solid var(--platform-border);
     border-radius: 10px;
     padding: 8px 10px;
@@ -1258,11 +1263,11 @@ export default {
   }
 
   .log-tx {
-    color: #7fd4ff;
+    color: var(--platform-accent-2);
   }
 
   .log-rx {
-    color: #8ff9de;
+    color: var(--platform-accent);
   }
 
   .log-sys {

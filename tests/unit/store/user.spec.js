@@ -76,6 +76,18 @@ describe('store/user', () => {
     expect(resetRouter).toHaveBeenCalled()
   })
 
+  it('logout clears state and resets router even when logout API fails', async () => {
+    logout.mockRejectedValueOnce(new Error('network down'))
+    const store = useUserStore()
+    store.token = 'token-123'
+    store.roles = ['admin']
+    await store.logout()
+    expect(store.token).toBe('')
+    expect(store.roles).toEqual([])
+    expect(removeToken).toHaveBeenCalled()
+    expect(resetRouter).toHaveBeenCalled()
+  })
+
   it('changeRoles updates token and returns roles', async () => {
     const store = useUserStore()
     const roles = await store.changeRoles('admin')

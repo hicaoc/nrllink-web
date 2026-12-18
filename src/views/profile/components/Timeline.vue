@@ -1,6 +1,7 @@
 <template>
-  <div class="profile-timeline">
-    <el-timeline>
+  <div v-loading="listLoading" class="profile-timeline">
+    <el-empty v-if="!listLoading && list.length === 0" :description="$t('login.noCallRecord')" />
+    <el-timeline v-else>
       <el-timeline-item
         v-for="(item, index) of list"
         :key="index"
@@ -39,7 +40,7 @@ export default {
   data() {
     return {
       list: [],
-      listLoding: false,
+      listLoading: false,
       listQuery: {
         page: 1,
         limit: 5,
@@ -59,6 +60,7 @@ export default {
         .then((response) => {
           this.list = response?.data?.items || []
         })
+        .catch(() => {})
         .finally(() => {
           this.listLoading = false
         })

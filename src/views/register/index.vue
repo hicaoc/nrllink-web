@@ -157,6 +157,7 @@ const MAX_LICENSE_BYTES = 800 * 1024
 
 export default {
   name: 'RegisterView',
+  emits: ['registered'],
   props: {
     embedded: {
       type: Boolean,
@@ -450,7 +451,17 @@ export default {
               this.$t('reg.successTitle'),
               { confirmButtonText: this.$t('reg.backToLogin') }
             ).then(() => {
-              this.$router.push('/login')
+              if (this.isEmbedded) {
+                if (this.$refs.registerForm) {
+                  this.$refs.registerForm.resetFields()
+                }
+                this.licenseFile = null
+                this.licenseName = ''
+                this.licensePreview = ''
+                this.$emit('registered')
+              } else {
+                this.$router.push('/login')
+              }
             })
           })
           .catch(() => {})
@@ -464,15 +475,6 @@ export default {
 </script>
 
 <style lang="scss">
-@import url('@/styles/platform-theme.scss');
-
-html,
-body,
-#app {
-  min-height: 100%;
-  background: var(--platform-surface);
-}
-
 .register-container {
   .el-input {
     display: inline-block;
@@ -568,9 +570,9 @@ body,
   width: 100%;
   background: radial-gradient(
     980px 460px at 18% -14%,
-    var(--platform-accent-2) 0%,
-    var(--platform-surface) 56%,
-    var(--platform-surface-soft) 100%
+    var(--platform-accent-16) 0%,
+    var(--platform-deep-98) 58%,
+    var(--platform-deep-90) 100%
   );
   position: relative;
   overflow: hidden;
@@ -586,13 +588,8 @@ body,
     inset: -40% auto auto -20%;
     width: 640px;
     height: 640px;
-    background: radial-gradient(
-      circle,
-      var(--platform-accent) 0%,
-      var(--platform-accent) 0%,
-      transparent 70%
-    );
-    filter: blur(4px);
+    background: radial-gradient(circle, var(--platform-accent-18) 0%, transparent 70%);
+    filter: blur(48px);
     pointer-events: none;
   }
 
@@ -603,13 +600,8 @@ body,
     bottom: -30%;
     width: 720px;
     height: 720px;
-    background: radial-gradient(
-      circle,
-      var(--platform-accent-2) 0%,
-      var(--platform-accent-2) 0%,
-      transparent 70%
-    );
-    filter: blur(6px);
+    background: radial-gradient(circle, var(--platform-accent-16) 0%, transparent 70%);
+    filter: blur(56px);
     pointer-events: none;
   }
 

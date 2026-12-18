@@ -156,7 +156,7 @@ export const asyncRoutes = [
   {
     path: '/public',
     component: Layout,
-    redirect: '/pub/device',
+    redirect: '/public/totaldevices',
     alwaysShow: true, // will always show the root menu
     name: 'devgroup',
     meta: {
@@ -209,6 +209,7 @@ export const asyncRoutes = [
     path: '/renew',
     component: Layout,
     redirect: '/renew/index',
+    name: 'RenewLayout',
     hidden: true,
     meta: { requiresBilling: true },
     children: [
@@ -338,13 +339,26 @@ const router = createRouter({
   scrollBehavior: () => ({ top: 0 }),
 })
 
-export function resetRouter() {
-  const newRouter = createRouter({
-    history: createWebHashHistory(),
-    routes: constantRoutes,
-    scrollBehavior: () => ({ top: 0 }),
+function collectRouteNames(routes, set = new Set()) {
+  routes.forEach((route) => {
+    if (route && route.name) {
+      set.add(route.name)
+    }
+    if (route && Array.isArray(route.children)) {
+      collectRouteNames(route.children, set)
+    }
   })
-  router.matcher = newRouter.matcher
+  return set
+}
+
+const constantRouteNames = collectRouteNames(constantRoutes)
+
+export function resetRouter() {
+  router.getRoutes().forEach((route) => {
+    if (route.name && !constantRouteNames.has(route.name)) {
+      router.removeRoute(route.name)
+    }
+  })
 }
 
 export default router

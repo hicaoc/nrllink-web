@@ -9,6 +9,7 @@ export const themes = {
     vars: {
       '--platform-ink': '#f4f8ff',
       '--platform-ink-dim': 'rgba(228, 239, 255, 0.72)',
+      '--platform-on-accent': '#061322',
       '--platform-shell':
         'linear-gradient(145deg, rgba(10, 23, 41, 0.82) 0%, rgba(12, 29, 50, 0.72) 100%)',
       '--platform-surface': 'rgba(12, 31, 58, 0.74)',
@@ -70,6 +71,7 @@ export const themes = {
     vars: {
       '--platform-ink': '#eef6ff',
       '--platform-ink-dim': 'rgba(214, 228, 246, 0.78)',
+      '--platform-on-accent': '#071324',
       '--platform-shell':
         'linear-gradient(145deg, rgba(9, 14, 26, 0.94) 0%, rgba(15, 23, 42, 0.86) 100%)',
       '--platform-surface': 'rgba(20, 31, 52, 0.78)',
@@ -249,6 +251,7 @@ export const themes = {
     vars: {
       '--platform-ink': '#f0fdf4',
       '--platform-ink-dim': 'rgba(220, 255, 235, 0.72)',
+      '--platform-on-accent': '#052216',
       '--platform-shell':
         'linear-gradient(145deg, rgba(10, 25, 18, 0.88) 0%, rgba(12, 32, 22, 0.78) 100%)',
       '--platform-surface': 'rgba(12, 35, 24, 0.76)',
@@ -310,6 +313,7 @@ export const themes = {
     vars: {
       '--platform-ink': '#fff7ed',
       '--platform-ink-dim': 'rgba(255, 247, 237, 0.78)',
+      '--platform-on-accent': '#231105',
       '--platform-shell':
         'linear-gradient(145deg, rgba(28, 18, 8, 0.92) 0%, rgba(38, 24, 12, 0.82) 100%)',
       '--platform-surface': 'rgba(38, 24, 12, 0.78)',
@@ -371,6 +375,7 @@ export const themes = {
     vars: {
       '--platform-ink': '#fff1f7',
       '--platform-ink-dim': 'rgba(255, 231, 242, 0.8)',
+      '--platform-on-accent': '#28091a',
       '--platform-shell':
         'linear-gradient(145deg, rgba(46, 12, 30, 0.92) 0%, rgba(66, 18, 42, 0.82) 100%)',
       '--platform-surface': 'rgba(58, 16, 38, 0.78)',
@@ -432,6 +437,7 @@ export const themes = {
     vars: {
       '--platform-ink': '#f6f0ff',
       '--platform-ink-dim': 'rgba(234, 221, 255, 0.8)',
+      '--platform-on-accent': '#150b2b',
       '--platform-shell':
         'linear-gradient(145deg, rgba(22, 12, 46, 0.92) 0%, rgba(34, 18, 68, 0.82) 100%)',
       '--platform-surface': 'rgba(30, 16, 58, 0.78)',

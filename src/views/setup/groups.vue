@@ -527,15 +527,18 @@ export default {
         type: 'warning',
       })
         .then(() => {
-          deleteGroup(row).then((response) => {
-            const message = response?.data?.message || '操作完成'
-            ElMessage.success(message)
-            this.listLoading = false
-          })
-          const index = this.list.indexOf(row)
-          this.list.splice(index, 1)
-
-          ElMessage.success('删除成功!')
+          deleteGroup(row)
+            .then((response) => {
+              const index = this.list.indexOf(row)
+              if (index !== -1) {
+                this.list.splice(index, 1)
+              }
+              ElMessage.success(response?.data?.message || '删除成功!')
+            })
+            .catch(() => {})
+            .finally(() => {
+              this.listLoading = false
+            })
         })
         .catch(() => {
           ElMessage.info('已取消删除')
