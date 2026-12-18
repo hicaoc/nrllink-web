@@ -305,6 +305,27 @@
                 <span class="card-room-id">#{{ room.room_id }}</span>
                 <span class="card-room-name" :title="room.room_name">{{ room.room_name }}</span>
               </div>
+            </div>
+
+            <div class="card-middle">
+              <div v-if="room.active && roomSpeakerText(room)" class="card-speaking-box">
+                <span class="tx-tag">TX</span>
+                <span class="card-caller">{{ roomSpeakerText(room) }}</span>
+              </div>
+            </div>
+
+            <div class="card-bottom">
+              <span
+                v-if="latestCallByRoom[room.room_key]"
+                class="card-last-call"
+                :title="`${latestCallByRoom[room.room_key].callsign}-${latestCallByRoom[room.room_key].ssid} · ${latestCallByRoom[room.room_key].started_at}`"
+              >
+                {{ latestCallByRoom[room.room_key].callsign }}-{{
+                  latestCallByRoom[room.room_key].ssid
+                }}
+                · {{ formatCallTimeOnly(latestCallByRoom[room.room_key].started_at) }}
+              </span>
+              <span v-else class="card-last-call-placeholder" />
 
               <span
                 class="listen-pill"
@@ -325,22 +346,6 @@
                     : $t('monitor.clickToListen')
                 }}</span>
               </span>
-            </div>
-
-            <div class="card-body">
-              <div v-if="room.active && roomSpeakerText(room)" class="card-speaking-box">
-                <span class="tx-tag">TX</span>
-                <span class="card-caller">{{ roomSpeakerText(room) }}</span>
-              </div>
-              <div v-else class="card-idle-box">
-                <span class="card-idle-label">{{ $t('login.idle') }}</span>
-                <span v-if="latestCallByRoom[room.room_key]" class="card-last-call">
-                  {{ latestCallByRoom[room.room_key].callsign }}-{{
-                    latestCallByRoom[room.room_key].ssid
-                  }}
-                  · {{ formatShortTime(latestCallByRoom[room.room_key].started_at) }}
-                </span>
-              </div>
             </div>
           </button>
         </div>
@@ -827,11 +832,11 @@ export default {
       router.push(target)
     }
 
-    function formatShortTime(value) {
+    function formatCallTimeOnly(value) {
       if (!value) return ''
-      const str = String(value)
-      const parts = str.split(' ')
-      return parts.length > 1 ? parts[1] : str
+      const str = String(value).trim()
+      const match = str.match(/(\d{2}:\d{2}(?::\d{2})?)/)
+      return match ? match[1] : str
     }
 
     let clockTimer = null
@@ -930,7 +935,7 @@ export default {
       switchTheme,
       toggleFullscreen,
       goHome,
-      formatShortTime,
+      formatCallTimeOnly,
       roomSpeakerCount,
       roomSpeakerText,
     }
@@ -1646,13 +1651,13 @@ export default {
   border-radius: 16px;
   background: var(--platform-shell);
   color: var(--platform-ink);
-  padding: 14px 15px;
+  padding: 12px 14px;
   text-align: left;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 12px;
-  min-height: 106px;
+  gap: 6px;
+  min-height: 112px;
   cursor: pointer;
   overflow: hidden;
   transition:
@@ -1663,9 +1668,9 @@ export default {
 }
 
 .group-matrix.is-compact .group-card {
-  min-height: 82px;
-  padding: 10px 12px;
-  gap: 8px;
+  min-height: 90px;
+  padding: 9px 11px;
+  gap: 4px;
   border-radius: 13px;
 }
 
@@ -1815,18 +1820,27 @@ export default {
   height: 8px;
 }
 
-.card-body {
+.card-middle {
+  flex: 1;
   display: flex;
   align-items: center;
-  min-height: 28px;
+  justify-content: center;
+  min-height: 30px;
+  padding: 2px 0;
+}
+
+.group-matrix.is-compact .card-middle {
+  min-height: 24px;
 }
 
 .card-speaking-box {
-  display: flex;
+  display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 8px;
-  width: 100%;
+  max-width: 100%;
   min-width: 0;
+  text-align: center;
 }
 
 .tx-tag {
@@ -1842,40 +1856,40 @@ export default {
 }
 
 .card-caller {
-  font-size: 17px;
+  font-size: 18px;
   font-weight: 800;
   letter-spacing: 0.4px;
   color: var(--platform-accent);
-  line-height: 1.3;
+  line-height: 1.25;
   word-break: break-word;
 }
 
 .group-matrix.is-compact .card-caller {
-  font-size: 14px;
+  font-size: 15px;
 }
 
-.card-idle-box {
+.card-bottom {
+  flex-shrink: 0;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
-  width: 100%;
-  min-width: 0;
-}
-
-.card-idle-label {
-  font-size: 12px;
-  color: var(--platform-ink-dim);
-  opacity: 0.8;
+  min-height: 24px;
 }
 
 .card-last-call {
+  flex: 1;
+  min-width: 0;
   font-size: 11px;
   color: var(--platform-ink-dim);
   font-variant-numeric: tabular-nums;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
+}
+
+.card-last-call-placeholder {
+  flex: 1;
 }
 
 /* Right Sidebar: Recent Calls */

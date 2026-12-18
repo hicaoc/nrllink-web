@@ -438,7 +438,7 @@ export default {
     showAllGroups: '显示全部群组',
     listeningBadge: '监听中',
     listeningShort: '监听',
-    clickToListen: '点击监听',
+    clickToListen: '监听',
     onlyDisplayedGroups: '仅看已选群组',
     clickToToggleRoomListen: '点击切换该群组语音监听',
     footerHint: '默认显示全部可监听群组，点击任意群组卡片即可监听语音，或点击「全选监听」一键监听',
