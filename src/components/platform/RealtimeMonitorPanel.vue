@@ -23,6 +23,16 @@
           >
             <el-icon><Connection /></el-icon>
           </span>
+          <button
+            v-if="showBigScreenEntry"
+            type="button"
+            class="monitor-bigscreen-btn"
+            :title="$t('monitor.openBigScreen')"
+            @click="openMonitorBigScreen"
+          >
+            <el-icon><FullScreen /></el-icon>
+            <span>{{ $t('monitor.openBigScreen') }}</span>
+          </button>
         </div>
       </div>
 
@@ -72,7 +82,7 @@
 
 <script>
 import { getToken } from '@/utils/auth'
-import { Grid, Microphone, Bell, Connection } from '@element-plus/icons-vue'
+import { Grid, Microphone, Bell, Connection, FullScreen } from '@element-plus/icons-vue'
 
 export default {
   name: 'RealtimeMonitorPanel',
@@ -81,12 +91,17 @@ export default {
     Microphone,
     Bell,
     Connection,
+    FullScreen,
   },
   emits: ['stats-change'],
   props: {
     pulsePhaseMs: {
       type: Number,
       default: () => (typeof window !== 'undefined' ? Date.now() % 800 : 0),
+    },
+    showBigScreenEntry: {
+      type: Boolean,
+      default: true,
     },
   },
   data() {
@@ -141,6 +156,9 @@ export default {
     this.destroyCallMonitor()
   },
   methods: {
+    openMonitorBigScreen() {
+      this.$router.push('/monitor')
+    },
     emitStatsChange() {
       this.$emit('stats-change', {
         totalSubs: this.totalSubs,
@@ -484,6 +502,30 @@ export default {
 
 .monitor-stats-inline .stat-item.online .el-icon {
   color: var(--platform-accent);
+}
+
+.monitor-bigscreen-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  border: 1px solid var(--platform-border-strong);
+  background: var(--platform-accent-12);
+  color: var(--platform-accent);
+  font-size: 12px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.18s ease;
+  white-space: nowrap;
+}
+
+.monitor-bigscreen-btn:hover {
+  border-color: var(--platform-accent);
+  background: var(--platform-accent-20);
+  box-shadow: 0 4px 14px var(--platform-accent-18);
+  transform: translateY(-1px);
 }
 
 .monitor-room-grid {

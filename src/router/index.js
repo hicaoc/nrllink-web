@@ -63,6 +63,13 @@ export const constantRoutes = [
     hidden: true,
   },
   {
+    path: '/monitor',
+    name: 'MonitorBigScreen',
+    component: () => import('@/views/monitor/index.vue'),
+    meta: { title: 'monitor' },
+    hidden: true,
+  },
+  {
     path: '/register',
     component: () => import('@/views/register/index.vue'),
     hidden: true,

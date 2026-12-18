@@ -24,6 +24,7 @@
           >DMR数字</a
         >
         <router-link to="/serial" class="topnav-link">{{ $t('serial.navEntry') }}</router-link>
+        <router-link to="/monitor" class="topnav-link">{{ $t('monitor.navEntry') }}</router-link>
       </nav>
 
       <div class="topbar-actions">

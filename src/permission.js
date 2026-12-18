@@ -21,6 +21,7 @@ const whiteList = [
   '/oidc-callback',
   '/universe',
   '/serial',
+  '/monitor',
 ] // no redirect whitelist
 const catchAllRoute = { path: '/:pathMatch(.*)*', name: 'CatchAll', redirect: '/404', hidden: true }
 
